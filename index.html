@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ÉLAN TRAVEL — Hotel Booking System</title>
+<style>
+:root{
+  --ink:#16232b; --ink2:#41545e; --ink3:#778c96; --line:#dde6ea; --bg:#f2f6f7; --card:#fff;
+  --brand:#0e5b62; --brand2:#0a454b; --brand3:#e8f3f3; --gold:#b58a2f; --ok:#1a7a4a; --warn:#a8551f; --bad:#a32f2f;
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55}
+button,input,select,textarea{font-family:inherit;font-size:inherit}
+a{color:var(--brand)}
+.app{max-width:1240px;margin:0 auto;padding:0 14px 60px}
+header.top{background:var(--brand);color:#fff;margin:0 -14px 0;padding:10px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brandbox{display:flex;align-items:center;gap:10px;min-width:0}
+.brandlogo{width:42px;height:42px;border-radius:10px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.4);display:flex;align-items:center;justify-content:center;font-weight:700;overflow:hidden;flex:0 0 42px}
+.brandlogo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.brandname{font-size:16px;font-weight:700;line-height:1.2}
+.brandsub{font-size:11px;color:#cfe6e6}
+nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-inline-start:auto}
+nav.tabs button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 14px;cursor:pointer}
+nav.tabs button.on{background:#fff;color:var(--brand2);font-weight:700}
+main{padding-top:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);margin-bottom:14px;overflow:hidden}
+.card>h2{margin:0;padding:12px 16px;font-size:14px;border-bottom:1px solid var(--line);background:#fbfdfd;display:flex;align-items:center;gap:8px}
+.card>h2 .sub{font-weight:400;color:var(--ink3);font-size:11.5px;margin-inline-start:auto}
+.card>.body{padding:14px 16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--ink2)}
+label.f input,label.f select,label.f textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;color:var(--ink)}
+label.f textarea{min-height:70px;resize:vertical}
+label.f small{color:var(--ink3);font-size:10.5px}
+.btn{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 13px;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:#b9ccd2}
+.btn.pri{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:600}
+.btn.sm{padding:4px 9px;font-size:12px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.spacer{flex:1}
+table.t{width:100%;border-collapse:collapse;font-size:12.5px}
+table.t th,table.t td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:start;vertical-align:middle}
+table.t th{background:#f7fafb;font-weight:600;font-size:11.5px;color:var(--ink2)}
+table.t td.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:600}
+.pill.ok{background:#e6f5ec;color:var(--ok)}
+.pill.warn{background:#fdf2e2;color:var(--warn)}
+.pill.grey{background:#eef3f5;color:var(--ink3)}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.tile .k{font-size:11px;color:var(--ink3)}
+.tile .v{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.tile.hero{background:var(--brand);color:#fff;border-color:var(--brand)}
+.tile.hero .k{color:#cfe6e6}
+.swipehint{display:none;font-size:11px;color:var(--ink3);margin:0 0 6px}
+[dir="auto"]{unicode-bidi:plaintext}
+.bcard .bc-client,.bcard .bc-hotel,.bcard .bc-emp,.rlist .rname,.rlist .rhotel,table.t td[dir="auto"]{text-align:left}
+.monthhead{background:var(--brand3);color:var(--brand2);font-weight:700;padding:7px 12px;font-size:12.5px;border-radius:8px;margin:10px 0 8px;display:flex;gap:10px;align-items:center}
+.monthhead .sp{flex:1}
+.muted{color:var(--ink3)}
+.small{font-size:11.5px}
+.note{background:#fffbf0;border:1px solid #f0e2c2;border-radius:10px;padding:10px 12px;font-size:12px;color:#7a5a17}
+.note.bad{background:#fdf1f1;border-color:#f0cfcf;color:#8c2b2b}
+.modal{position:fixed;inset:0;background:rgba(8,22,26,.55);display:none;z-index:80;padding:18px;overflow:auto}
+.modal.on{display:block}
+.modal .box{background:#fff;border-radius:12px;max-width:1100px;margin:0 auto;padding:14px}
+.modal .box.wide{max-width:1240px}
+.previewwrap{background:#e7edef;padding:10px;border-radius:10px;max-height:70vh;overflow:auto}
+#printRoot{display:none}
+.toast{position:fixed;inset-inline-start:50%;transform:translateX(-50%);bottom:22px;background:#16232b;color:#fff;padding:9px 16px;border-radius:999px;font-size:12.5px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:120}
+.toast.on{opacity:1}
+
+/* ===== A4 documents ===== */
+.sheet{width:210mm;min-height:297mm;padding:11mm 12mm 20mm;background:#fff;color:#111;font-family:"Segoe UI",Arial,Tahoma,sans-serif;font-size:9.4pt;line-height:1.42;position:relative;box-sizing:border-box;page-break-after:always;margin:0 auto 10px}
+.sheet:last-child{page-break-after:auto}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:8mm;direction:ltr}
+.dh .lg{width:34mm;min-height:16mm;display:flex;align-items:flex-start;justify-content:flex-start}
+.dh .lg img{max-width:34mm;max-height:20mm;object-fit:contain}
+.dh .lg .ini{font-size:12pt;font-weight:700;color:#0e5b62;border:1px solid #cfe0e2;border-radius:2mm;padding:2mm 3mm}
+.dh .ttl{text-align:right;flex:1}
+.dh .ttl h1{margin:0 0 1mm;font-size:17pt;font-weight:700;letter-spacing:.6px;color:#111}
+.dh .ttl .sub{font-size:9.8pt;font-weight:700}
+.dh .ttl .st{font-size:9.4pt}
+.dh .ttl .hn{font-size:9.8pt;font-weight:700;margin-top:2.5mm}
+.dh .ttl .ad{font-size:9pt;color:#333}
+.dh .ttl .ph{font-size:9pt;color:#333}
+.dintro{font-size:9.4pt;margin:4mm 0 3mm;direction:ltr}
+.dintro p{margin:0 0 1.4mm}
+.dintro .b{font-weight:700}
+.dkv{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm;margin:0 0 3mm;direction:ltr}
+.dkv .r{display:flex;gap:2mm;padding:1.1mm 0;border-bottom:1px dotted #d7dde0;font-size:9.2pt}
+.dkv .r .k{color:#444;min-width:26mm;font-weight:600}
+.dkv .r .v{color:#111;flex:1}
+table.dt{width:100%;border-collapse:collapse;direction:ltr;font-size:8.9pt;margin:0 0 0}
+table.dt th{background:#eef1f3;border:1px solid #9aa6ad;padding:1.6mm 1.4mm;font-size:8.2pt;font-weight:700;text-align:center;line-height:1.2}
+table.dt td{border:1px solid #9aa6ad;padding:1.8mm 1.4mm;text-align:center}
+table.dt td.t{text-align:left}
+.dtot{width:100%;border-collapse:collapse;direction:ltr;font-size:9.2pt;margin:0}
+.dtot td{border:1px solid #9aa6ad;border-top:0;padding:1.7mm 2mm}
+.dtot td.k{text-align:right;font-weight:600;width:70%}
+.dtot td.v{text-align:right;font-weight:700;width:30%}
+.dtot tr.grand td{background:#e9eef0;font-weight:700}
+.dsum{display:grid;grid-template-columns:repeat(5,1fr);gap:2.5mm;margin:5mm 0 4mm;direction:ltr}
+.dsum .s{border:1px solid #9aa6ad;padding:2.2mm 2.4mm;display:flex;flex-direction:column;gap:.6mm}
+.dsum .s.hero{background:#e9eef0}
+.dsum .k{font-size:7.6pt;color:#444;text-transform:uppercase;letter-spacing:.02em}
+.dsum .v{font-size:11pt;font-weight:700}
+table.dt.sm th{font-size:7.4pt;padding:1.3mm .9mm}
+table.dt.sm td{font-size:7.6pt;padding:1.3mm .9mm}
+.rsig{display:flex;gap:24mm;margin-top:14mm;direction:ltr}
+.rsig .lab{font-size:8pt;color:#444;text-transform:uppercase;letter-spacing:.05em}
+.rsig .line{display:block;border-bottom:1px solid #9aa6ad;height:13mm;width:58mm;margin-top:1.5mm}
+.dnone{border:1px dashed #9aa6ad;padding:4mm;text-align:center;color:#555;font-size:9pt}
+.dsec{font-weight:700;font-size:9.4pt;margin:3.5mm 0 1.6mm;direction:ltr}
+.dbank{display:grid;grid-template-columns:1fr 1fr;gap:0 6mm;direction:ltr;font-size:9pt}
+.dbank .r{display:flex;gap:2mm;padding:.9mm 0}
+.dbank .r .k{color:#444;font-weight:600;min-width:24mm}
+.dbank .r .v{color:#111}
+.dsign{margin:3.5mm 0 0;direction:ltr;font-size:9pt}
+.dsign .siglab{font-size:7.5pt;color:#6b7b83;text-transform:uppercase;letter-spacing:.05em}
+.dsign .sigline{border-bottom:1px solid #9fb0b6;width:52mm;margin:8mm 0 2mm}
+.dsign .nm{font-weight:700;font-size:10pt}
+.dterms{margin:2mm 0 0;direction:ltr;font-size:8.3pt;line-height:1.45}
+.dterms ol{margin:0;padding-inline-start:6mm}
+.dterms li{margin:0 0 1.5mm}
+.dfoot{position:absolute;inset-inline:12mm;bottom:7mm;direction:ltr;font-size:8pt;color:#222;border-top:1px solid #9aa6ad;padding-top:1.6mm}
+.dfoot .l1,.dfoot .l2{display:flex;gap:4mm;flex-wrap:wrap}
+.dfoot .sep{color:#999}
+.dfoot .pg{margin-inline-start:auto;color:#666}
+.pvwrap{background:#e7edef;padding:10px;border-radius:10px;max-height:66vh;overflow:auto}
+.pvwrap .sheet{zoom:.72}
+
+
+/* ===== one-page A4 documents: compact layout, nothing removed ===== */
+.sheet{padding:7mm 8mm 12mm;font-size:9pt;line-height:1.3}
+.sheet .dh{gap:5mm}
+.sheet .dh .lg{width:26mm;min-height:9mm}
+.sheet .dh .lg img{max-width:26mm;max-height:14mm}
+.sheet .dh .lg .ini{font-size:9pt;padding:1.2mm 2mm}
+.sheet .dh .ttl h1{font-size:15pt;margin:0 0 .5mm}
+.sheet .dh .ttl .sub{font-size:9.4pt}
+.sheet .dh .ttl .st{font-size:8.8pt}
+.sheet .dh .ttl .hn{font-size:9.4pt;margin-top:1.4mm}
+.sheet .dh .ttl .ad,.sheet .dh .ttl .ph{font-size:8.8pt;line-height:1.25}
+.sheet .dintro{margin:2mm 0 1.6mm;font-size:8.7pt;line-height:1.25}
+.sheet .dintro p{margin:0 0 .6mm}
+.sheet .dkv{margin:0 0 1.6mm;gap:0 5mm}
+.sheet .dkv .r{padding:.55mm 0;font-size:8.6pt}
+.sheet .dkv .r .k{min-width:22mm}
+.sheet table.dt{font-size:8.2pt}
+.sheet table.dt th{padding:1.1mm .9mm;font-size:7.6pt}
+.sheet table.dt td{padding:1.3mm .9mm}
+.sheet .dtot{font-size:8.6pt}
+.sheet .dtot td{padding:1.1mm 1.4mm}
+.sheet .dsec{margin:2.6mm 0 1mm;font-size:9pt}
+.sheet .dbank{font-size:8.6pt;gap:0 5mm}
+.sheet .dbank .r{padding:.6mm 0}
+.sheet .dbank .r .k{min-width:21mm}
+.sheet .dsign{margin:2mm 0 0;font-size:8.6pt}
+.sheet .dsign .sigline{margin:5.5mm 0 1.4mm;height:0}
+.sheet .dsign .nm{font-size:9.2pt}
+.sheet .dterms{font-size:7.1pt;line-height:1.26;column-count:2;column-gap:5mm;margin:.8mm 0 0}
+.sheet .dterms ol{margin:0;padding-inline-start:4.5mm}
+.sheet .dterms li{margin:0 0 .7mm;break-inside:avoid}
+.sheet .dfoot{inset-inline:8mm;bottom:5mm;font-size:7.4pt;padding-top:1.2mm}
+/* automatic fit steps: applied by fitDocs() only when a document would overflow */
+.sheet.t1 .dterms{font-size:6.8pt;line-height:1.22}
+.sheet.t1 .dintro{font-size:8.4pt;margin:1.6mm 0 1.4mm}
+.sheet.t2 .dterms{font-size:6.4pt;line-height:1.2}
+.sheet.t2 .dkv .r{padding:.4mm 0;font-size:8.2pt}
+.sheet.t2 .dintro p{margin:0 0 .4mm}
+.sheet.t3 .dterms{font-size:6pt;line-height:1.17}
+.sheet.t3 .dsign .sigline{margin:4mm 0 1.2mm}
+.sheet.t3 .dsec{margin:1.8mm 0 .7mm}
+.sheet.t4 .dterms{font-size:5.7pt;line-height:1.15}
+.sheet.t4 .dintro{font-size:8pt}
+
+/* ===== passcode lock ===== */
+body.locked .app{display:none}
+.lock{position:fixed;inset:0;background:linear-gradient(160deg,#0e5b62,#08383c);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:22px;z-index:60;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.lockcard{background:#fff;border-radius:16px;padding:22px 22px 18px;width:100%;max-width:440px;margin:auto 0;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.lockbrand{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.brandlogo.big{width:52px;height:52px;flex:0 0 52px;font-size:18px;background:var(--brand3);border:1px solid var(--line);color:var(--brand2)}
+.lockname{font-size:18px;font-weight:700;color:var(--brand2);line-height:1.2}
+.locksub{font-size:11.5px;color:var(--ink3)}
+.lock h1{font-size:16px;margin:0 0 4px}
+.lock p.lead{margin:0 0 12px;font-size:12.5px;color:var(--ink2)}
+.lock label.f{margin-bottom:10px}
+.lock .btn.wide{width:100%;justify-content:center;padding:11px;margin-top:6px}
+.lockfoot{color:#bcdcdc;font-size:11.5px;margin-top:14px;text-align:center}
+.lockmsg{font-size:12px;margin:8px 0 0;min-height:17px}
+.lockmsg.bad{color:var(--bad)} .lockmsg.ok{color:var(--ok)} .lockmsg.info{color:var(--ink3)}
+.alert{background:#fdeaea;border:1px solid #f0c3c3;color:#8c2222;border-radius:10px;padding:10px 12px;font-size:12.5px;margin-bottom:12px}
+.alert b{display:block;margin-bottom:3px}
+.alert ul{margin:6px 0 0;padding-inline-start:18px}
+.alert li{margin:1px 0}
+.alert .okline{display:block;margin-top:6px;color:#6b4b4b}
+.note.warn{background:#fdf2e2;border:1px solid #f0dcbb;color:#7a4a12;border-radius:10px;padding:10px 12px;font-size:12.5px}
+label.chk{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--ink2);margin:8px 0 4px}
+.secstate{font-size:12.5px;line-height:1.65;color:var(--ink2)}
+.secstate h4{margin:14px 0 4px;font-size:12.5px;color:var(--ink)}
+.secstate h4:first-child{margin-top:0}
+.secstate ul{margin:0;padding-inline-start:20px}
+.secstate li{margin:2px 0}
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  .app,.modal,.toast,.lock,.tabbar,.formactions{display:none!important}
+  #printRoot{display:block!important}
+  .sheet{margin:0;box-shadow:none;zoom:1}
+}
+
+/* ---------- mobile-first pieces ---------- */
+.tabbar{display:none}
+.mcards{display:none}
+.bcard{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;margin-bottom:9px}
+.bcard .bc-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.bcard .bc-id{font-weight:700;font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.bcard .bc-top .pill{margin-inline-start:auto}
+.bcard .bc-client{font-size:15px;font-weight:700;line-height:1.3}
+.bcard .bc-hotel{font-size:12.5px;color:var(--ink2);margin-top:1px}
+.bcard .bc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px 8px;margin:10px 0 8px}
+.bcard .bc-grid .k{display:block;font-size:10.5px;color:var(--ink3)}
+.bcard .bc-grid .v{display:block;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.bcard .bc-foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:9px;margin-top:2px}
+.bcard .bc-emp{font-size:11.5px;color:var(--ink3)}
+.bcard .bc-btns{margin-inline-start:auto;display:flex;gap:5px;flex-wrap:wrap}
+.bcard .bc-btns .btn{padding:7px 10px;font-size:12px}
+.rlist{display:none}
+.rlist .rrow{border-bottom:1px solid var(--line);padding:10px 2px}
+.rlist .rrow:last-child{border-bottom:0}
+.rlist .rtop{display:flex;gap:8px;align-items:baseline}
+.rlist .rid{font-weight:700;font-size:12px;color:var(--ink3);font-variant-numeric:tabular-nums}
+.rlist .rname{font-size:14px;font-weight:700}
+.rlist .rhotel{font-size:12px;color:var(--ink2);margin-top:1px}
+.rlist .rmeta{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.rlist .rmoney{display:flex;gap:14px;margin-top:5px;font-size:12.5px;font-variant-numeric:tabular-nums}
+.rlist .rmoney b{font-weight:700}
+
+@media (max-width:760px){
+  header.top{padding:8px 12px;margin:0 -8px 0}
+  .brandname{font-size:14px}
+  .brandsub{font-size:10.5px}
+  nav.tabs{gap:4px;width:100%;margin-inline-start:0;flex-wrap:wrap;overflow:visible;padding-bottom:2px}
+  nav.tabs button{padding:5px 10px;font-size:11.5px;flex:0 0 auto}
+  .app{padding:0 8px 40px}
+  .card>.body{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table.t{min-width:660px}
+  .swipehint{display:none}
+  table.t th,table.t td{padding:6px 7px}
+  .card>h2{flex-wrap:wrap;row-gap:2px}
+  .card>h2 .sub{margin-inline-start:0;width:100%}
+  .tiles{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+  .tile .v{font-size:16px}
+  .grid{grid-template-columns:1fr;gap:10px}
+  label.f input,label.f select,label.f textarea{font-size:16px}
+  .lock{padding:12px}
+  .lockcard{padding:18px 15px 14px;border-radius:14px}
+  .lock h1{font-size:15px}
+  .lock label.f input{font-size:16px}
+  .lock .btn.wide{padding:13px}
+  .modal .box{width:96vw;max-height:92vh}
+  .row{gap:6px}
+  .btn{padding:8px 11px}
+  .pvwrap .sheet{zoom:.42}
+  /* bottom navigation, one-handed */
+  header.top nav.tabs{display:none}
+  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid var(--line);padding:3px 3px calc(3px + env(safe-area-inset-bottom));box-shadow:0 -3px 12px rgba(0,0,0,.07)}
+  .tabbar button{flex:1;background:none;border:0;padding:6px 2px 5px;font-size:10.5px;line-height:1.2;color:var(--ink3);border-radius:9px;cursor:pointer;min-height:44px}
+  .tabbar button.on{color:var(--brand);font-weight:700;background:var(--brand3)}
+  .app{padding:0 8px 150px}
+  /* lists become cards */
+  .dtable{display:none}
+  .mcards{display:block}
+  .rlist{display:block}
+  /* form: sticky primary action */
+  .formactions{position:fixed;left:0;right:0;bottom:58px;z-index:44;background:#fff;border-top:1px solid var(--line);margin:0;padding:9px 12px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -3px 10px rgba(0,0,0,.06);display:flex;gap:8px;align-items:center}
+  .formcard .body{padding-bottom:142px}
+  .formactions .btn.pri{flex:1;padding:13px;font-size:15px}
+  .formactions .btn{padding:13px}
+  .formactions .spacer,.formactions #calcHint,.formactions #gHint{display:none}
+  #companyCard{padding-bottom:146px}
+}
+
+
+/* ---------- group month header ---------- */
+.mhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:14px 0 9px;padding:8px 11px;background:var(--brand3);border-radius:9px}
+.mhead b{font-size:13px;color:var(--ink)}
+/* ---------- group rooming list editor ---------- */
+.rmrow{display:grid;grid-template-columns:70px 104px 66px 1fr auto;gap:6px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:9px;margin-bottom:7px;background:#fbfdfd}
+.rmrow input,.rmrow select{padding:8px;border:1px solid var(--line);border-radius:7px;font-size:13px;width:100%;background:#fff}
+.rmrow .rm-del{padding:7px 9px;font-size:12px}
+@media (max-width:760px){
+  .rmrow{grid-template-columns:1fr 1fr;gap:7px;padding:9px}
+  .rmrow .rm-names{grid-column:1/-1}
+  .rmrow .rm-del{grid-column:1/-1;justify-self:end}
+  .rmrow input,.rmrow select{font-size:16px}
+  .tabbar button{font-size:9.5px;padding:6px 0 5px}
+}
+.warnTxt{color:var(--warn);font-weight:600}
+
+/* ---------- our own controls: no browser-native localized UI ---------- */
+.dfield{position:relative;display:block}
+.dfield input.ddisp{width:100%;padding:10px 46px 10px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums}
+.dfield input.ddisp::placeholder{color:var(--ink3)}
+.dfield input.ddisp.bad{border-color:var(--bad);background:#fdf3f3}
+.dfield button.dcal{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:1px solid var(--line);background:var(--brand3);color:var(--brand);border-radius:7px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.dpick{position:fixed;z-index:96;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 38px rgba(10,40,45,.24);padding:10px;width:274px;display:none}
+.dpick.on{display:block}
+.dpick .dphead{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.dpick .dphead b{flex:1;text-align:center;font-size:13px;color:var(--ink);font-weight:700}
+.dpick .dpnav{width:32px;height:32px;border:1px solid var(--line);background:#fff;border-radius:7px;cursor:pointer;color:var(--brand);font-size:15px;line-height:1;padding:0}
+.dpick .dpgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.dpick .dpgrid span{font-size:10px;color:var(--ink3);text-align:center;padding:2px 0;font-weight:700}
+.dpick .dpgrid button{border:0;background:#fff;border-radius:6px;padding:7px 0;font-size:12px;color:var(--ink);cursor:pointer;min-height:32px}
+.dpick .dpgrid button:hover{background:var(--brand3)}
+.dpick .dpgrid button.sel{background:var(--brand);color:#fff;font-weight:700}
+.dpick .dpgrid button.tod{box-shadow:inset 0 0 0 1px var(--brand)}
+.dpick .dpgrid button.off{visibility:hidden}
+.dpick .dpfoot{display:flex;gap:6px;margin-top:8px}
+.dpick .dpfoot .btn{flex:1;padding:8px;font-size:12px}
+.dlg{position:fixed;inset:0;background:rgba(10,30,34,.45);z-index:130;display:none;align-items:center;justify-content:center;padding:18px}
+.dlg.on{display:flex}
+.dlgbox{background:#fff;border-radius:14px;max-width:430px;width:100%;padding:18px;box-shadow:0 20px 50px rgba(8,30,34,.3)}
+.dlgbox p{margin:0 0 14px;font-size:14px;color:var(--ink);white-space:pre-line;line-height:1.5}
+.dlgbox .row{display:flex;gap:8px}
+input.nativefile{display:none!important}
+</style>
+</head>
+<body class="locked">
+<div class="lock" id="lock">
+  <div class="lockcard">
+    <div class="lockbrand">
+      <div class="brandlogo big">ET</div>
+      <div>
+        <div class="lockname">ÉLAN TRAVEL</div>
+        <div class="locksub">Hotel Booking System</div>
+      </div>
+    </div>
+    <div id="lockBody"></div>
+  </div>
+  <div class="lockfoot">Works offline · your data stays on this device, encrypted</div>
+</div>
+<div class="app">
+  <header class="top">
+    <div class="brandbox">
+      <div class="brandlogo" id="brandLogo">ET</div>
+      <div>
+        <div class="brandname" id="brandName">ÉLAN TRAVEL</div>
+        <div class="brandsub">Hotel Booking System</div>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="list">Bookings</button>
+      <button data-tab="groups">Groups</button>
+      <button data-tab="new">New booking</button>
+      <button data-tab="report">Monthly report</button>
+      <button data-tab="company">Company settings</button>
+      <button data-tab="data">Backup &amp; import</button>
+      <button data-tab="security">Security</button>
+    </nav>
+  </header>
+  <main id="view"></main>
+</div>
+<nav class="tabbar" id="tabbar">
+  <button data-tab="list">Bookings</button>
+  <button data-tab="groups">Groups</button>
+  <button data-tab="new">New</button>
+  <button data-tab="report">Report</button>
+  <button data-tab="company">Company</button>
+  <button data-tab="data">Backup</button>
+  <button data-tab="security">Security</button>
+</nav>
+<div class="dpick" id="dpick"></div>
+<div class="dlg" id="dlg"><div class="dlgbox"><p id="dlgMsg"></p><div class="row"><div class="spacer"></div><button class="btn" id="dlgNo" type="button">Cancel</button><button class="btn pri" id="dlgYes" type="button">OK</button></div></div></div>
+<div class="modal" id="modal"><div class="box wide" id="modalBox"></div></div>
+<div id="printRoot"></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+
+/* ============================ 1) Data ============================ */
+const KEY = "elan_travel_v1";
+const TERMS = [
+ "The guest is responsible for verifying the accuracy of all booking details (check-in and check-out dates, number of guests, and room type) before confirming the reservation. The company shall not be held liable once the booking confirmation has been requested.",
+ "All reservations are made upon the guest's request and after their acceptance of the booking details, rates, cancellation policy, and amendment policy.",
+ "By default, all reservations are non-refundable, non-cancellable, and non-amendable unless otherwise stated in the booking policy.",
+ "If the booking policy allows cancellation or modification, the guest must comply with the specified deadline (at least 48 hours prior to check-in). Cancellation or amendment fees may apply in accordance with the hotel's or supplier's policy.",
+ "In the event of a No-Show on the scheduled check-in date, the reservation will be automatically cancelled, and the guest will not be entitled to any refund, in accordance with the hotel's policy.",
+ "Check-in and check-out times are subject to the hotel's policy. The official check-in time starts at 4:00 PM, and the standard check-out time is 12:00 PM. Early check-in and late check-out requests are subject to hotel availability and may incur additional charges.",
+ "Displayed rates are subject to change based on availability and demand (dynamic pricing). Rates are guaranteed only after the reservation has been confirmed.",
+ "Rates do not include additional services (such as breakfast, extra beds, or parking) unless explicitly stated in the booking details.",
+ "The guest is responsible for complying with the hotel's rules and regulations, including occupancy limits and children's policies.",
+ "Any special requests (such as an extra bed or a specific view) will be forwarded to the hotel; however, fulfillment is subject to the hotel's confirmation and cannot be guaranteed.",
+ "The company shall not be held liable for any shortcomings or changes made by the hotel or supplier (such as room type changes or reduced services). Such matters will be handled in accordance with the hotel's policy.",
+ "In the event of force majeure or extraordinary circumstances (such as natural disasters or government-imposed restrictions), requests will be handled according to the hotel and supplier policies, and refunds may not be available.",
+ "Any eligible refund will be processed using the original payment method after the funds have been received from the hotel or supplier.",
+ "In rare cases, the hotel or supplier may modify or cancel a reservation (such as due to unavailability or overbooking). In such cases, a suitable alternative or a full refund will be offered.",
+ "The guest is responsible for presenting the booking confirmation upon arrival, either in electronic or printed form.",
+ "Any complaint must be reported during the stay or immediately after the issue occurs to allow the company to coordinate with the hotel.",
+ "The company shall not be held responsible for the loss of luggage or personal belongings within the hotel premises.",
+ "Hotel policies regarding cancellations, amendments, and applicable charges may vary. Confirmation of the reservation constitutes the guest's acceptance of such policies.",
+ "All dates are based on the Gregorian calendar.",
+ "Triple and quadruple rooms typically consist of one double bed or two single beds with an extra bed or a sofa bed. Separate full-size beds are not guaranteed, and the guest acknowledges and accepts this arrangement upon completing the reservation.",
+ "Some hotels require guests to pay a security deposit upon check-in to cover incidental charges or additional services not included in the reservation. This is solely the hotel's internal policy and entirely separate from the company and the booking amount.",
+ "By using our booking services, you acknowledge that you have read, understood, and agreed to all the above Terms & Conditions."
+];
+
+function blankCompany(){
+  return {
+    nameEn:"ÉLAN TRAVEL", nameAr:"", logo:"",
+    address:"", phone:"", email:"", website:"",
+    cr:"", vat:"", lic:"", cls:"Travel & Tourism",
+    bank:{ name:"", accountName:"", account:"", iban:"", swift:"" },
+    sign:{ name:"", title:"Sales Agent", email:"", phone:"" },
+    terms: TERMS.slice(),
+    currency:"SAR",
+    childrenNote:"Two children under 6 years are allowed.",
+    checkIn:"14:00", checkOut:"12:00"
+  };
+}
+
+function seedBookings(){
+  return [
+    { id:"EL-0001", clientName:"Saad Al Suhaimi", guestName:"Rajeh Abdulaziz Al Aklabi", clientPhone:"+966501112233", clientEmail:"client1@example.com", clientNationality:"Saudi",
+      hotelName:"Al Waha Hotel", hotelAddress:"King Fahd Road, Riyadh, Saudi Arabia", hotelPhone:"+966112345678", city:"Riyadh",
+      roomType:"Double", view:"City", meal:"Breakfast", hotelConf:"88214510", rooms:1, guestsPerRoom:2,
+      checkIn:"2026-12-16", checkOut:"2026-12-17", nights:1, employee:"Ahmed Salem",
+      bookingDate:"2026-12-16", paymentDate:"2026-12-16", supplierCost:700, profit:150, currency:"SAR", status:"confirmed", notes:"" },
+    { id:"EL-0002", clientName:"Mona Al Otaibi", guestName:"Mona Al Otaibi", clientPhone:"+966502223344", clientEmail:"client2@example.com", clientNationality:"Saudi",
+      hotelName:"Al Nakheel Hotel", hotelAddress:"Al Olaya District, Riyadh", hotelPhone:"+966113334455", city:"Riyadh",
+      roomType:"Twin", view:"Garden", meal:"Half Board", hotelConf:"77120093", rooms:2, guestsPerRoom:2,
+      checkIn:"2026-12-24", checkOut:"2026-12-28", nights:4, employee:"Ahmed Salem",
+      bookingDate:"2026-12-10", paymentDate:"2026-12-11", supplierCost:2400, profit:600, currency:"SAR", status:"confirmed", notes:"" },
+    { id:"EL-0003", clientName:"Khaled Al Dosari", guestName:"Khaled Al Dosari", clientPhone:"+966503334455", clientEmail:"client3@example.com", clientNationality:"Saudi",
+      hotelName:"Al Bahr Hotel", hotelAddress:"Jeddah Corniche, Jeddah", hotelPhone:"+966122223344", city:"Jeddah",
+      roomType:"Suite", view:"Sea", meal:"Breakfast", hotelConf:"", rooms:1, guestsPerRoom:2,
+      checkIn:"2026-11-20", checkOut:"2026-11-23", nights:3, employee:"Sara Ali",
+      bookingDate:"2026-11-15", paymentDate:"2026-11-15", supplierCost:1800, profit:450, currency:"SAR", status:"confirmed", notes:"" },
+    { id:"EL-0004", clientName:"Noura Al Shammari", guestName:"Noura Al Shammari", clientPhone:"+966504445566", clientEmail:"client4@example.com", clientNationality:"Saudi",
+      hotelName:"Al Murjan Hotel", hotelAddress:"Central Area, Madinah", hotelPhone:"+966144445566", city:"Madinah",
+      roomType:"Double", view:"City", meal:"Room Only", hotelConf:"", rooms:1, guestsPerRoom:1,
+      checkIn:"2026-11-02", checkOut:"2026-11-05", nights:3, employee:"Sara Ali",
+      bookingDate:"2026-11-01", paymentDate:"2026-11-01", supplierCost:900, profit:250, currency:"SAR", status:"confirmed", notes:"" },
+    { id:"EL-0005", clientName:"Fahd Al Qahtani", guestName:"Fahd Al Qahtani", clientPhone:"+966505556677", clientEmail:"client5@example.com", clientNationality:"Saudi",
+      hotelName:"Al Waha Hotel", hotelAddress:"King Fahd Road, Riyadh, Saudi Arabia", hotelPhone:"+966112345678", city:"Riyadh",
+      roomType:"Double", view:"City", meal:"Breakfast", hotelConf:"", rooms:1, guestsPerRoom:2,
+      checkIn:"2026-12-30", checkOut:"2027-01-02", nights:3, employee:"Ahmed Salem",
+      bookingDate:"2026-12-17", paymentDate:"", supplierCost:2100, profit:500, currency:"SAR", status:"draft", notes:"" }
+  ];
+}
+
+function blankDB(){ return { version:1, company: blankCompany(), bookings: [], groups: [], seq: 1, gseq: 1 }; }
+
+let DB = blankDB();
+function normalize(d){
+  const base = blankDB();
+  d = d && typeof d==="object" ? d : {};
+  d.company = Object.assign(base.company, d.company||{});
+  d.company.bank = Object.assign(base.company.bank, (d.company.bank||{}));
+  d.company.sign = Object.assign(base.company.sign, (d.company.sign||{}));
+  if(!Array.isArray(d.company.terms) || !d.company.terms.length) d.company.terms = base.company.terms;
+  d.bookings = Array.isArray(d.bookings) ? d.bookings : [];
+  d.seq = d.seq || (d.bookings.length + 1);
+  d.groups = Array.isArray(d.groups) ? d.groups : [];
+  d.gseq = d.gseq || (d.groups.length + 1);
+  d.version = 1;
+  return d;
+}
+function freshDB(){ const d = blankDB(); d.bookings = seedBookings(); d.seq = d.bookings.length+1; d.groups = seedGroups(); d.gseq = d.groups.length+1; return d; }
+
+/* ============================ 2) Helpers ============================ */
+const $ = (s,r=document)=> r.querySelector(s);
+const $$ = (s,r=document)=> Array.from(r.querySelectorAll(s));
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = v => { const n = parseFloat(String(v==null?"":v).replace(/[^\d.\-]/g,"")); return isFinite(n)? n : 0; };
+const fmt = (n,d=2)=> (Math.round((n||0)*100)/100).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmt0 = n => (Math.round(n||0)).toLocaleString("en-US");
+const PH = "[ — ]";
+const has = v => v!=null && String(v).trim()!=="" && String(v).trim()!=="0";
+const orPH = v => has(v) ? String(v) : PH;
+function iso(d){ const x = new Date(d.getTime()-d.getTimezoneOffset()*60000); return x.toISOString().slice(0,10); }
+function today(){ return iso(new Date()); }
+function parseD(s){ if(!s) return null; const p = String(s).split("-").map(Number); if(p.length!==3||!p[0]) return null; return new Date(Date.UTC(p[0],p[1]-1,p[2])); }
+function nightsBetween(a,b){ const A=parseD(a), B=parseD(b); if(!A||!B) return 0; return Math.max(0, Math.round((B-A)/86400000)); }
+function dmy(s){ const d=parseD(s); if(!d) return PH; const p=n=>String(n).padStart(2,"0"); return p(d.getUTCDate())+"/"+p(d.getUTCMonth()+1)+"/"+d.getUTCFullYear(); }
+function monthKey(s){ return String(s||"").slice(0,7); }
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+function monthLabel(k){ if(!k||k.length<7) return "No date"; const [y,m]=k.split("-"); return MONTHS[Number(m)-1]+" "+y; }
+function hijri(s){
+  try{
+    const d = parseD(s) || new Date();
+    const f = new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"2-digit",month:"2-digit",year:"numeric",timeZone:"UTC"});
+    const parts = f.formatToParts(d).reduce((a,p)=>{a[p.type]=p.value;return a;},{});
+    return parts.day+"/"+parts.month+"/"+parts.year;
+  }catch(e){ return PH; }
+}
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2200); }
+
+
+/* ============================ own date field, calendar and dialogs ============================ */
+/* Internal date format: ISO "YYYY-MM-DD" in every stored value and in the hidden inputs.
+   Display format everywhere: DD/MM/YYYY. No input type=date is used anywhere. */
+function parseDMY(txt){
+  const m = String(txt==null?"":txt).trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if(!m) return null;
+  const d=+m[1], mo=+m[2], y=+m[3];
+  if(mo<1||mo>12||d<1||d>31||y<1900||y>2200) return null;
+  const dt = new Date(Date.UTC(y,mo-1,d));
+  if(dt.getUTCDate()!==d || dt.getUTCMonth()!==mo-1) return null;
+  const p=n=>String(n).padStart(2,"0");
+  return y+"-"+p(mo)+"-"+p(d);
+}
+const CAL_ICON = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+function dateField(id, isoVal){
+  const shown = isoVal ? dmy(isoVal) : "";
+  return '<span class="dfield"><input class="ddisp" data-iso="'+id+'" value="'+esc(shown)+'" placeholder="DD/MM/YYYY" inputmode="numeric" maxlength="10" autocomplete="off"><button type="button" class="dcal" data-iso="'+id+'" aria-label="Choose date">'+CAL_ICON+'</button><input type="hidden" id="'+id+'" value="'+esc(isoVal||"")+'"></span>';
+}
+let DP = { id:null, y:0, m:0 };
+function drawPicker(){
+  const first = new Date(Date.UTC(DP.y,DP.m,1));
+  const startDow = (first.getUTCDay()+6)%7;
+  const days = new Date(Date.UTC(DP.y,DP.m+1,0)).getUTCDate();
+  const hid = $("#"+DP.id), sel = hid ? String(hid.value||"") : "";
+  const td = today();
+  let cells = "";
+  for(let i=0;i<startDow;i++) cells += '<button class="off" tabindex="-1"></button>';
+  for(let d=1; d<=days; d++){
+    const isoStr = DP.y+"-"+String(DP.m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+    const cls = (isoStr===sel?"sel ":"") + (isoStr===td?"tod":"");
+    cells += '<button type="button" data-day="'+isoStr+'" class="'+cls+'">'+d+'</button>';
+  }
+  $("#dpick").innerHTML = '<div class="dphead"><button type="button" class="dpnav" data-nav="-1">&#8249;</button><b>'+MONTHS[DP.m]+' '+DP.y+'</b><button type="button" class="dpnav" data-nav="1">&#8250;</button></div>'
+    + '<div class="dpgrid"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>'
+    + '<div class="dpgrid">'+cells+'</div>'
+    + '<div class="dpfoot"><button type="button" class="btn" data-dp="today">Today</button><button type="button" class="btn" data-dp="clear">Clear</button></div>';
+}
+function openPicker(id, anchor){
+  const hid = $("#"+id);
+  const d = parseD(hid ? hid.value : "") || parseD(today());
+  DP.id = id; DP.y = d.getUTCFullYear(); DP.m = d.getUTCMonth();
+  const p = $("#dpick"); p.classList.add("on"); drawPicker();
+  const r = anchor.getBoundingClientRect();
+  const w = 274, h = p.offsetHeight || 320;
+  let left = Math.min(Math.max(8, r.left), window.innerWidth - w - 8);
+  let top = r.bottom + 6;
+  if(top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 6);
+  p.style.left = left+"px"; p.style.top = top+"px";
+}
+function closePicker(){ const p=$("#dpick"); if(p) p.classList.remove("on"); DP.id = null; }
+function setDateField(id, isoStr){
+  const hid = $("#"+id); if(hid) hid.value = isoStr || "";
+  const disp = document.querySelector('.ddisp[data-iso="'+id+'"]');
+  if(disp){ disp.value = isoStr ? dmy(isoStr) : ""; disp.classList.remove("bad"); }
+  if(id==="b_in" || id==="b_out") recalcNew();
+  if(id==="g_in" || id==="g_out") recalcGroup();
+  closePicker();
+}
+function uiDialog(msg, okText, cancelText){
+  return new Promise(resolve=>{
+    const dlg=$("#dlg"), yes=$("#dlgYes"), no=$("#dlgNo");
+    $("#dlgMsg").textContent = msg;
+    yes.textContent = okText || "OK";
+    if(cancelText){ no.style.display=""; no.textContent = cancelText; } else { no.style.display="none"; }
+    dlg.classList.add("on");
+    const done = v => { dlg.classList.remove("on"); yes.onclick=null; no.onclick=null; dlg.onclick=null; resolve(v); };
+    yes.onclick = ()=>done(true); no.onclick = ()=>done(false);
+    dlg.onclick = e => { if(e.target===dlg) done(false); };
+  });
+}
+const uiAlert = msg => uiDialog(msg, "OK", null);
+const uiConfirm = (msg, okText, cancelText) => uiDialog(msg, okText||"Confirm", cancelText||"Cancel");
+function bindOwnControls(){
+  document.addEventListener("input", e=>{
+    const el = e.target;
+    if(!el || !el.classList || !el.classList.contains("ddisp")) return;
+    const id = el.dataset.iso, hid = $("#"+id);
+    const iso = parseDMY(el.value);
+    if(hid) hid.value = iso || "";
+    el.classList.toggle("bad", el.value.trim()!=="" && !iso);
+    if(id==="b_in" || id==="b_out") recalcNew();
+    if(id==="g_in" || id==="g_out") recalcGroup();
+  });
+  document.addEventListener("change", e=>{
+    const el = e.target;
+    if(!el || !el.classList || !el.classList.contains("ddisp")) return;
+    const iso = parseDMY(el.value);
+    if(iso){ el.value = dmy(iso); el.classList.remove("bad"); const hid=$("#"+el.dataset.iso); if(hid) hid.value = iso; if(el.dataset.iso==="b_in"||el.dataset.iso==="b_out") recalcNew(); if(el.dataset.iso==="g_in"||el.dataset.iso==="g_out") recalcGroup(); }
+  });
+  document.addEventListener("click", e=>{
+    const cal = e.target.closest(".dcal");
+    if(cal){ e.preventDefault(); openPicker(cal.dataset.iso, cal); return; }
+    const nav = e.target.closest("#dpick [data-nav]");
+    if(nav){ DP.m += Number(nav.dataset.nav); if(DP.m<0){DP.m=11;DP.y--;} if(DP.m>11){DP.m=0;DP.y++;} drawPicker(); return; }
+    const day = e.target.closest("#dpick [data-day]");
+    if(day){ setDateField(DP.id, day.dataset.day); return; }
+    const act = e.target.closest("#dpick [data-dp]");
+    if(act){ setDateField(DP.id, act.dataset.dp==="today" ? today() : ""); return; }
+    if(!e.target.closest("#dpick") && !e.target.closest(".dfield")) closePicker();
+  });
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape") closePicker(); });
+}
+
+/* ============================ 3) Calculations ============================ */
+function selling(b){ return num(b.supplierCost) + num(b.profit); }
+function perNight(b){ const n = b.nights||nightsBetween(b.checkIn,b.checkOut)||1; return selling(b)/n; }
+function isPaid(b){ return has(b.paymentDate); }
+function isConfirmed(b){ return b.status==="confirmed"; }
+function readyDocs(b){ return isPaid(b) && isConfirmed(b); }
+function bookingMonth(b, mode){ return mode==="stay" ? monthKey(b.checkIn) : monthKey(b.bookingDate); }
+
+/* ============================ 4) Interface ============================ */
+let TAB = "list";
+let FILTER = { month:"", mode:"booking", q:"", gq:"" };
+
+function setTab(t){ TAB=t; render(); window.scrollTo({top:0}); }
+function syncTabs(){ $$("[data-tab]").forEach(b=>{ b.classList.toggle("on", b.dataset.tab===TAB); }); }
+function brand(){
+  const c = DB.company;
+  const nm = has(c.nameEn)? c.nameEn : (has(c.nameAr)? c.nameAr : "ÉLAN TRAVEL");
+  $("#brandName").textContent = nm;
+  const box = $("#brandLogo");
+  if(has(c.logo)) box.innerHTML = '<img src="'+esc(c.logo)+'" alt="">';
+  else box.textContent = nm.trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase() || "ET";
+  $$("#tabs button").forEach(b=> b.classList.toggle("on", b.dataset.tab===TAB));
+}
+function render(){ brand(); syncTabs(); const v=$("#view");
+  if(!PERSIST && v && !$("#noPersist")){ const d=document.createElement("div"); d.id="noPersist"; d.className="alert"; d.style.marginTop="12px"; d.innerHTML="<b>This browser is not letting the file save anything</b>Everything you enter now will be lost when you close it. Open the file in Chrome, Edge or Firefox, or move it out of a restricted folder, then try again."; v.parentNode.insertBefore(d, v); } v.innerHTML = ({list:viewList,groups:viewGroups,new:viewNew,gnew:viewGroupNew,report:viewReport,company:viewCompany,data:viewData,security:viewSecurity}[TAB]||viewList)(); if(TAB==="gnew"){ try{ roomingCounts(); recalcGroup(); }catch(e){} } }
+
+/* ---------- Bookings ---------- */
+function allMonths(){
+  const set = new Set();
+  DB.bookings.forEach(b=>{ const k=bookingMonth(b,FILTER.mode); if(k) set.add(k); });
+  (DB.groups||[]).forEach(g=>{ const k=gmonth(g); if(k) set.add(k); });
+  return Array.from(set).sort().reverse();
+}
+function viewList(){
+  let list = DB.bookings.slice();
+  if(FILTER.q){
+    const q = FILTER.q.toLowerCase();
+    list = list.filter(b=> [b.clientName,b.hotelName,b.city,b.employee,b.id,b.clientPhone].join(" ").toLowerCase().includes(q));
+  }
+  if(FILTER.month) list = list.filter(b=> bookingMonth(b,FILTER.mode)===FILTER.month);
+  list.sort((a,b)=> (b.bookingDate||"").localeCompare(a.bookingDate||"") || b.id.localeCompare(a.id));
+  const groups = {};
+  list.forEach(b=>{ const k = bookingMonth(b,FILTER.mode)||""; (groups[k]=groups[k]||[]).push(b); });
+  const keys = Object.keys(groups).sort().reverse();
+  const months = allMonths();
+  const totalSell = list.reduce((a,b)=> a+selling(b),0);
+  const totalCost = list.reduce((a,b)=> a+num(b.supplierCost),0);
+  let html = `
+  <div class="card"><h2>Bookings <span class="sub">${list.length} bookings · Selling ${fmt(totalSell)} · Cost ${fmt(totalCost)} · Profit ${fmt(totalSell-totalCost)}</span></h2>
+  <div class="body">
+    <div class="row" style="margin-bottom:10px">
+      <label class="f" style="min-width:200px">Month
+        <select id="fMonth">
+          <option value="">All months</option>
+          ${months.map(m=>`<option value="${m}" ${FILTER.month===m?"selected":""}>${monthLabel(m)}</option>`).join("")}
+        </select>
+      </label>
+      <label class="f" style="min-width:170px">Group the month by
+        <select id="fMode">
+          <option value="booking" ${FILTER.mode==="booking"?"selected":""}>Booking date</option>
+          <option value="stay" ${FILTER.mode==="stay"?"selected":""}>Stay date</option>
+        </select>
+      </label>
+      <label class="f" style="min-width:220px">Search
+        <input id="fQ" value="${esc(FILTER.q)}" placeholder="Client, hotel or employee">
+      </label>
+      <div class="spacer"></div>
+      <button class="btn pri" onclick="setTab('new')">+ New booking</button>
+    </div>
+    <div class="swipehint">Swipe a table sideways to see the remaining columns.</div>
+    ${keys.length? keys.map(k=>{
+      const rows = groups[k];
+      const c = rows.reduce((a,b)=>a+num(b.supplierCost),0);
+      const sll = rows.reduce((a,b)=>a+selling(b),0);
+      const cards = rows.map(b=>{
+        const paid=isPaid(b), conf=isConfirmed(b), ok=paid&&conf;
+        const pill = ok?'<span class="pill ok">Confirmed &amp; paid</span>':(conf?'<span class="pill warn">Confirmed, unpaid</span>':'<span class="pill grey">Pending</span>');
+        return `<div class="bcard">
+          <div class="bc-top"><span class="bc-id">${esc(b.id)}</span>${pill}</div>
+          <div class="bc-client" dir="auto">${esc(b.clientName||"")}</div>
+          <div class="bc-hotel" dir="auto">${esc(b.hotelName||"")}${has(b.city)? " · "+esc(b.city):""}</div>
+          <div class="bc-grid">
+            <div><span class="k">Check-in</span><span class="v">${dmy(b.checkIn)}</span></div>
+            <div><span class="k">Check-out</span><span class="v">${dmy(b.checkOut)}</span></div>
+            <div><span class="k">Nights</span><span class="v">${b.nights||0}${(b.rooms||1)>1? " · "+(b.rooms||1)+" rm":""}</span></div>
+            <div><span class="k">Selling</span><span class="v">${fmt(selling(b))}</span></div>
+            <div><span class="k">Profit</span><span class="v">${fmt(selling(b)-num(b.supplierCost))}</span></div>
+            <div><span class="k">Employee</span><span class="v" dir="auto" style="font-weight:500;font-size:12px">${esc(b.employee||PH)}</span></div>
+          </div>
+          <div class="bc-foot">
+            <button class="btn sm" onclick="openBooking('${b.id}')">Edit</button>
+            <div class="bc-btns">
+              <button class="btn sm" onclick="issue('${b.id}','voucher')" ${ok?"":"disabled"} title="${ok?"":"Record the payment and confirm the booking first"}">Voucher</button>
+              <button class="btn sm" onclick="issue('${b.id}','conf')" ${ok?"":"disabled"}>Confirmation</button>
+            </div>
+          </div>
+        </div>`;
+      }).join("");
+      return `<div class="monthhead"><span>${monthLabel(k)}</span><span class="sp"></span><span class="small">${rows.length} bookings · Selling ${fmt(sll)} · Profit ${fmt(sll-c)}</span></div>
+      <div class="mcards">${cards}</div>
+      <div class="dtable"><table class="t"><thead><tr>
+        <th>No.</th><th>Client</th><th>Hotel</th><th>City</th><th>Check-in</th><th>Check-out</th><th class="n">Nights</th><th class="n">Rooms</th>
+        <th class="n">Cost</th><th class="n">Selling</th><th>Employee</th><th>Status</th><th>Documents</th>
+      </tr></thead><tbody>
+      ${rows.map(b=>{
+        const paid=isPaid(b), conf=isConfirmed(b), ok=paid&&conf;
+        return `<tr>
+          <td class="n">${esc(b.id)}</td>
+          <td dir="auto">${esc(b.clientName||"")}</td>
+          <td dir="auto">${esc(b.hotelName||"")}</td>
+          <td dir="auto">${esc(b.city||"")}</td>
+          <td class="n">${dmy(b.checkIn)}</td>
+          <td class="n">${dmy(b.checkOut)}</td>
+          <td class="n">${b.nights||0}</td>
+          <td class="n">${b.rooms||1}</td>
+          <td class="n">${fmt(num(b.supplierCost))}</td>
+          <td class="n">${fmt(selling(b))}</td>
+          <td dir="auto">${esc(b.employee||"")}</td>
+          <td>${ok?'<span class="pill ok">Confirmed &amp; paid</span>':(conf?'<span class="pill warn">Confirmed, unpaid</span>':'<span class="pill grey">Pending</span>')}</td>
+          <td style="white-space:nowrap">
+            <button class="btn sm" onclick="openBooking('${b.id}')">Edit</button>
+            <button class="btn sm" onclick="issue('${b.id}','voucher')" ${ok?"":"disabled"} title="${ok?"":"Record the payment and confirm the booking first"}">Voucher</button>
+            <button class="btn sm" onclick="issue('${b.id}','conf')" ${ok?"":"disabled"}>Confirmation</button>
+          </td>
+        </tr>`;
+      }).join("")}
+      </tbody></table></div>`;
+    }).join("") : `<div class="muted" style="padding:10px">No bookings yet. Use “New booking” to add the first one.</div>`}
+  </div></div>`;
+  return html;
+}
+
+/* ---------- New / edit booking ---------- */
+let EDIT = null;
+function viewNew(){
+  const b = EDIT || { id:"", clientName:"", guestName:"", clientPhone:"", clientEmail:"", clientNationality:"", hotelName:"", hotelAddress:"", hotelPhone:"", city:"", roomType:"", view:"", meal:"", rooms:1, guestsPerRoom:2, checkIn:"", checkOut:"", nights:0, hotelConf:"", bookingDate:today(), paymentDate:"", supplierCost:"", profit:"", currency:DB.company.currency||"SAR", employee:"", status:"draft", notes:"" };
+  const sell = num(b.supplierCost)+num(b.profit);
+  return `
+  <div class="card formcard"><h2>${EDIT?"Edit booking "+esc(b.id):"New booking"}<span class="sub">Empty fields print on the documents as ${PH}</span></h2>
+  <div class="body">
+    <div class="grid">
+      <label class="f">Client name<input id="b_client" value="${esc(b.clientName)}" placeholder="Client name"></label>
+      <label class="f">Guest name<small>If different from the client; empty = the client</small><input id="b_guest" value="${esc(b.guestName||"")}"></label>
+      <label class="f">Client phone<input id="b_phone" value="${esc(b.clientPhone)}"></label>
+      <label class="f">Client email<input id="b_email" value="${esc(b.clientEmail)}"></label>
+      <label class="f">Nationality<input id="b_nat" value="${esc(b.clientNationality)}"></label>
+      <label class="f">Hotel<input id="b_hotel" value="${esc(b.hotelName)}"></label>
+      <label class="f">City<input id="b_city" value="${esc(b.city)}"></label>
+      <label class="f">Hotel address<input id="b_haddr" value="${esc(b.hotelAddress)}"></label>
+      <label class="f">Hotel phone<input id="b_hphone" value="${esc(b.hotelPhone)}"></label>
+      <label class="f">Room type<input id="b_rtype" value="${esc(b.roomType)}" placeholder="Double / Twin / Suite"></label>
+      <label class="f">View<input id="b_view" value="${esc(b.view)}" placeholder="City / Sea"></label>
+      <label class="f">Meal plan<input id="b_meal" value="${esc(b.meal)}" placeholder="Breakfast / HB / RO"></label>
+      <label class="f">Hotel confirmation no.<input id="b_hconf" value="${esc(b.hotelConf)}"></label>
+      <label class="f">Check-in${dateField("b_in", b.checkIn)}</label>
+      <label class="f">Check-out${dateField("b_out", b.checkOut)}</label>
+      <label class="f">Nights<small>Calculated automatically</small><input id="b_nights" value="${b.nights||nightsBetween(b.checkIn,b.checkOut)}" readonly></label>
+      <label class="f">Rooms<input type="number" min="1" id="b_rooms" value="${b.rooms||1}"></label>
+      <label class="f">Guests per room<input type="number" min="1" id="b_gpr" value="${b.guestsPerRoom||1}"></label>
+      <label class="f">Responsible employee<input id="b_emp" value="${esc(b.employee)}"></label>
+      <label class="f">Booking date${dateField("b_bdate", b.bookingDate)}</label>
+      <label class="f">Payment date<small>Empty = not paid</small>${dateField("b_pdate", b.paymentDate)}</label>
+      <label class="f">Supplier cost<input id="b_cost" value="${esc(b.supplierCost)}" inputmode="decimal"></label>
+      <label class="f">Profit<input id="b_profit" value="${esc(b.profit)}" inputmode="decimal"></label>
+      <label class="f">Selling price<small>Calculated automatically = cost + profit</small><input id="b_sell" value="${fmt(sell)}" readonly></label>
+      <label class="f">Currency<input id="b_cur" value="${esc(b.currency)}"></label>
+      <label class="f">Booking status<select id="b_status">
+        <option value="draft" ${b.status!=="confirmed"?"selected":""}>Pending</option>
+        <option value="confirmed" ${b.status==="confirmed"?"selected":""}>Confirmed</option>
+      </select></label>
+      <label class="f" style="grid-column:1/-1">Notes<textarea id="b_notes">${esc(b.notes)}</textarea></label>
+    </div>
+    <div class="row formactions" style="margin-top:12px">
+      <button class="btn pri" onclick="saveBooking()">${EDIT?"Save changes":"Save booking"}</button>
+      <button class="btn" onclick="EDIT=null;setTab('list')">Cancel</button>
+      <div class="spacer"></div>
+      <span class="small muted" id="calcHint"></span>
+    </div>
+  </div></div>`;
+}
+function recalcNew(){
+  const n = nightsBetween(($("#b_in")||{}).value, ($("#b_out")||{}).value);
+  if($("#b_nights")) $("#b_nights").value = n;
+  const s = num(($("#b_cost")||{}).value)+num(($("#b_profit")||{}).value);
+  if($("#b_sell")) $("#b_sell").value = fmt(s);
+  const h = $("#calcHint"); if(h) h.textContent = n? (n+" nights · average per night "+fmt(s/(n||1))+" "+((($("#b_cur")||{}).value)||"")) : "";
+}
+function saveBooking(){
+  const v = id => ($("#"+id)||{}).value || "";
+  const b = EDIT || { id:"" };
+  const out = {
+    id: b.id || ("EL-"+String(DB.seq).padStart(4,"0")),
+    clientName:v("b_client"), guestName:v("b_guest"), clientPhone:v("b_phone"), clientEmail:v("b_email"), clientNationality:v("b_nat"),
+    hotelName:v("b_hotel"), hotelAddress:v("b_haddr"), hotelPhone:v("b_hphone"), city:v("b_city"),
+    roomType:v("b_rtype"), view:v("b_view"), meal:v("b_meal"), hotelConf:v("b_hconf"),
+    rooms:Math.max(1,parseInt(v("b_rooms")||"1",10)), guestsPerRoom:Math.max(1,parseInt(v("b_gpr")||"1",10)),
+    checkIn:v("b_in"), checkOut:v("b_out"), nights:nightsBetween(v("b_in"),v("b_out")),
+    employee:v("b_emp"), bookingDate:v("b_bdate"), paymentDate:v("b_pdate"),
+    supplierCost:num(v("b_cost")), profit:num(v("b_profit")),
+    currency:v("b_cur")||"SAR", status:v("b_status")||"draft", notes:v("b_notes")
+  };
+  if(!out.clientName || !out.hotelName || !out.checkIn || !out.checkOut){ toast("Client name, hotel and stay dates are required"); return; }
+  if(!out.nights){ toast("Check-out must be after check-in"); return; }
+  if(EDIT){
+    const i = DB.bookings.findIndex(x=>x.id===EDIT.id);
+    DB.bookings[i] = out;
+  } else {
+    DB.bookings.push(out); DB.seq = DB.seq+1;
+  }
+  save(); EDIT=null; toast("Booking saved "+out.id); setTab("list");
+}
+function openBooking(id){ EDIT = DB.bookings.find(b=>b.id===id)||null; setTab("new"); }
+function quickSettle(id){
+  const b = DB.bookings.find(x=>x.id===id); if(!b) return;
+  if(!has(b.paymentDate)) b.paymentDate = today();
+  b.status = "confirmed";
+  save(); render(); toast("Payment recorded and booking confirmed "+id);
+}
+
+/* ---------- Monthly report ---------- */
+function viewReport(){
+  const months = allMonths();
+  const m = FILTER.month || (months[0]||monthKey(today()));
+  const rows = reportRows(m);
+  const grows = reportGroupRows(m);
+  const gf = groupFigures(grows);
+  const cost = reportFigures(rows).cost;
+  const sell = reportFigures(rows).sell;
+  const profit = sell-cost;
+  const paid = reportFigures(rows).paid;
+  return `
+  <div class="card"><h2>Monthly report<span class="sub">By ${FILTER.mode==="stay"?"stay date":"booking date"}</span></h2>
+  <div class="body">
+    <div class="row" style="margin-bottom:12px">
+      <label class="f" style="min-width:200px">Month
+        <select id="rMonth" onchange="FILTER.month=this.value;render()">
+          ${(months.length?months:[m]).map(k=>`<option value="${k}" ${k===m?"selected":""}>${monthLabel(k)}</option>`).join("")}
+        </select>
+      </label>
+      <label class="f" style="min-width:170px">Grouping
+        <select id="rMode" onchange="FILTER.mode=this.value;render()">
+          <option value="booking" ${FILTER.mode==="booking"?"selected":""}>Booking date</option>
+          <option value="stay" ${FILTER.mode==="stay"?"selected":""}>Stay date</option>
+        </select>
+      </label>
+      <div class="spacer"></div>
+      <button class="btn pri" onclick="issueReport()">Print A4 sheet</button>
+    </div>
+    <div class="tiles" style="margin-bottom:14px">
+      <div class="tile hero"><div class="k">Bookings</div><div class="v">${rows.length}</div></div>
+      <div class="tile"><div class="k">Total cost</div><div class="v">${fmt(cost)}</div></div>
+      <div class="tile"><div class="k">Total selling</div><div class="v">${fmt(sell)}</div></div>
+      <div class="tile"><div class="k">Total profit</div><div class="v">${fmt(profit)}</div></div>
+      <div class="tile"><div class="k">Collected from clients</div><div class="v">${fmt(paid)}</div></div>
+    </div>
+    <div class="dsec" style="margin-top:2px">Group bookings</div>
+    <div class="tiles" style="margin-bottom:10px">
+      <div class="tile hero"><div class="k">Groups</div><div class="v">${gf.n}</div></div>
+      <div class="tile"><div class="k">Group rooms</div><div class="v">${gf.rooms}</div></div>
+      <div class="tile"><div class="k">Group pax</div><div class="v">${gf.pax}</div></div>
+      <div class="tile"><div class="k">Group selling</div><div class="v">${fmt(gf.sell)}</div></div>
+      <div class="tile"><div class="k">Group profit</div><div class="v">${fmt(gf.profit)}</div></div>
+    </div>
+    <div class="note" style="margin-bottom:12px"><b>Total profit this month, individual and groups: ${fmt(profit+gf.profit)}</b>Individual ${fmt(profit)} + groups ${fmt(gf.profit)}.</div>
+    <div class="rlist">
+      ${grows.length? grows.map(g=>`<div class="rrow">
+        <div class="rtop"><span class="rid">${esc(g.id)}</span><span class="rname" dir="auto">${esc(g.groupName)}</span></div>
+        <div class="rhotel" dir="auto">${esc(g.hotelName)}${has(g.city)? " · "+esc(g.city):""}</div>
+        <div class="rmeta"><span>${dmy(g.checkIn)} → ${dmy(g.checkOut)}</span><span>${nightsTxt(g.nights)}</span><span>${g.roomCount||0} rooms · ${g.pax||0} pax</span><span>${isPaid(g)? "Paid "+dmy(g.paymentDate) : "Unpaid"}</span></div>
+        <div class="rmoney"><span>Cost <b>${fmt(num(g.supplierCost))}</b></span><span>Selling <b>${fmt(gselling(g))}</b></span><span>Profit <b>${fmt(gselling(g)-num(g.supplierCost))}</b></span></div>
+      </div>`).join("") : `<div class="muted" style="padding:10px">No group bookings in this month.</div>`}
+    </div>
+    <div class="dtable"><table class="t"><thead><tr><th>No.</th><th>Group</th><th>Hotel</th><th class="n">Check-in</th><th class="n">Check-out</th><th class="n">Nights</th><th class="n">Rooms</th><th class="n">Pax</th><th class="n">Cost</th><th class="n">Selling</th><th class="n">Profit</th><th>Payment</th></tr></thead><tbody>
+      ${grows.map(g=>`<tr><td class="n">${esc(g.id)}</td><td dir="auto">${esc(g.groupName)}</td><td dir="auto">${esc(g.hotelName)}</td><td class="n">${dmy(g.checkIn)}</td><td class="n">${dmy(g.checkOut)}</td><td class="n">${g.nights}</td><td class="n">${g.roomCount||0}</td><td class="n">${g.pax||0}</td><td class="n">${fmt(num(g.supplierCost))}</td><td class="n">${fmt(gselling(g))}</td><td class="n">${fmt(gselling(g)-num(g.supplierCost))}</td><td>${isPaid(g)?dmy(g.paymentDate):'<span class="pill grey">Unpaid</span>'}</td></tr>`).join("") || `<tr><td colspan="12" class="muted">No group bookings in this month</td></tr>`}
+    </tbody></table></div>
+    <div class="dsec" style="margin-top:18px">Individual bookings</div>
+    <div class="rlist">
+      ${rows.length? rows.map(b=>`<div class="rrow">
+        <div class="rtop"><span class="rid">${esc(b.id)}</span><span class="rname" dir="auto">${esc(b.clientName)}</span></div>
+        <div class="rhotel" dir="auto">${esc(b.hotelName)}${has(b.city)? " · "+esc(b.city):""}</div>
+        <div class="rmeta"><span>${dmy(b.checkIn)} → ${dmy(b.checkOut)}</span><span>${nightsTxt(b.nights)}</span><span>${isPaid(b)? "Paid "+dmy(b.paymentDate) : "Unpaid"}</span></div>
+        <div class="rmoney"><span>Cost <b>${fmt(num(b.supplierCost))}</b></span><span>Selling <b>${fmt(selling(b))}</b></span><span>Profit <b>${fmt(selling(b)-num(b.supplierCost))}</b></span></div>
+      </div>`).join("") : `<div class="muted" style="padding:10px">No bookings in this month.</div>`}
+    </div>
+    <div class="swipehint">Swipe the table sideways to see the remaining columns.</div>
+    <div class="dtable"><table class="t"><thead><tr><th>No.</th><th>Booking date</th><th>Client</th><th>Hotel</th><th class="n">Check-in</th><th class="n">Check-out</th><th class="n">Nights</th><th class="n">Cost</th><th class="n">Selling</th><th class="n">Profit</th><th>Payment</th></tr></thead><tbody>
+      ${rows.map(b=>`<tr><td class="n">${esc(b.id)}</td><td class="n">${dmy(b.bookingDate)}</td><td dir="auto">${esc(b.clientName)}</td><td dir="auto">${esc(b.hotelName)}</td><td class="n">${dmy(b.checkIn)}</td><td class="n">${dmy(b.checkOut)}</td><td class="n">${b.nights}</td><td class="n">${fmt(num(b.supplierCost))}</td><td class="n">${fmt(selling(b))}</td><td class="n">${fmt(selling(b)-num(b.supplierCost))}</td><td>${isPaid(b)?dmy(b.paymentDate):'<span class="pill grey">Unpaid</span>'}</td></tr>`).join("") || `<tr><td colspan="11" class="muted">No bookings in this month</td></tr>`}
+    </tbody></table></div>
+  </div></div>`;
+}
+/* ============================ 5) Documents ============================ */
+function companyName(){ const c=DB.company; return has(c.nameEn)? c.nameEn : (has(c.nameAr)? c.nameAr : PH); }
+function brandLogoHTML(){
+  const C = DB.company;
+  if(has(C.logo)) return '<img src="'+esc(C.logo)+'" alt="">';
+  const nm = (has(C.nameEn)? C.nameEn : (has(C.nameAr)? C.nameAr : "ET"));
+  return '<div class="ini">'+esc(nm.trim().split(/\s+/).slice(0,2).map(w=>w[0]||"").join("").toUpperCase() || "ET")+'</div>';
+}
+function docHeader(b, kind){
+  const C = DB.company;
+  const title = kind==="conf" ? "CONFIRMATION" : "VOUCHER";
+  const sub = kind==="conf" ? "Hotel Booking Confirmation" : "Hotel Booking Voucher";
+  const logo = brandLogoHTML();
+  const addr = [b.hotelAddress||b.city, ""].filter(Boolean).join(", ");
+  return `<div class="dh">
+    <div class="lg">${logo}</div>
+    <div class="ttl">
+      <h1>${title}</h1>
+      <div class="sub">${sub}</div>
+      <div class="st">Booking Status: ${isConfirmed(b)?"Confirmed":"Pending"}</div>
+      <div class="hn">${esc(orPH(b.hotelName))}</div>
+      <div class="ad">${esc(addr||PH)}</div>
+      <div class="ph">Phone: ${esc(orPH(b.hotelPhone))}</div>
+    </div>
+  </div>`;
+}
+function docIntro(){
+  const nm = esc(companyName());
+  return `<div class="dintro">
+    <p>Dear Sir :</p>
+    <p class="b">Greeting From ${nm}</p>
+    <p>First of All, We would like to take this opportunity to welcome you at ${nm}</p>
+    <p>We are pleased to confirm the following reservation on a definite basis</p>
+  </div>`;
+}
+function docKV(b){
+  const row = (k,v)=>`<div class="r"><span class="k">${k}</span><span class="v">${esc(v)}</span></div>`;
+  return `<div class="dkv">
+    ${row("Hotel", orPH(b.hotelName))}
+    ${row("Client", orPH(b.clientName))}
+    ${row("Guest Name", orPH(b.guestName||b.clientName))}
+    ${row("Nationality", orPH(b.clientNationality))}
+    ${row("Mail", orPH(b.clientEmail))}
+    ${row("Mobil", orPH(b.clientPhone))}
+  </div>`;
+}
+function docTable(b, kind){
+  const nights = b.nights || nightsBetween(b.checkIn,b.checkOut) || 0;
+  const first = (b.rooms||1) + " " + (has(b.roomType)? b.roomType : PH);
+  const cells = [first, orPH(b.view), orPH(b.meal), dmy(b.checkIn), dmy(b.checkOut), String(nights), String(b.guestsPerRoom||1)];
+  const head = kind==="conf"
+    ? ["ROOM TYPE","VIEW","MEAL","CHECK IN","CHECK OUT","NIGHTS","GUEST PER ROOM","CONF NO","RATE","TOTAL"]
+    : ["ROOM TYPE","VIEW","MEAL","CHECK IN","CHECK OUT","NIGHTS","GUEST PER ROOM","HOTEL CONF"];
+  const tail = kind==="conf" ? [orPH(b.hotelConf), fmt(perNight(b)), fmt(selling(b))] : [orPH(b.hotelConf)];
+  const all = cells.concat(tail);
+  return `<table class="dt"><thead><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr></thead>
+  <tbody><tr>${all.map((v,i)=>`<td class="${i===0?"t":""}">${esc(v)}</td>`).join("")}</tr></tbody></table>`;
+}
+function docTotals(b){
+  const cur = has(b.currency)? b.currency : (DB.company.currency||"SAR");
+  const s = selling(b);
+  return `<table class="dtot">
+    <tr><td class="k">Net Accommodation Charge</td><td class="v">${fmt(s)}</td></tr>
+    <tr class="grand"><td class="k">(${esc(cur)}) Total:</td><td class="v">${fmt(s)}</td></tr>
+  </table>`;
+}
+function docBank(){
+  const k = DB.company.bank||{};
+  const r = (a,b)=>`<div class="r"><span class="k">${a}</span><span class="v">${esc(orPH(b))}</span></div>`;
+  return `<div class="dsec">Bank Details</div>
+  <div class="dbank">
+    ${r("Bank name", k.name)}
+    ${r("Account number", k.account)}
+    ${r("Account Name", k.accountName)}
+    ${r("IBAN", k.iban)}
+    ${r("Swift Code", k.swift)}
+    <div class="r"><span class="k"></span><span class="v"></span></div>
+  </div>`;
+}
+function docHotelDetails(){
+  const C = DB.company;
+  return `<div class="dsec">Hotel Details</div>
+  <div class="dbank">
+    <div class="r"><span class="k">Children</span><span class="v">${esc(orPH(C.childrenNote))}</span></div>
+    <div class="r"><span class="k">Check In</span><span class="v">${esc(orPH(C.checkIn))}</span></div>
+    <div class="r"><span class="k">Check Out</span><span class="v">${esc(orPH(C.checkOut))}</span></div>
+  </div>`;
+}
+function docSign(){
+  const g = DB.company.sign||{};
+  const contact = [has(g.email)?esc(g.email):"", has(g.phone)?esc(g.phone):""].filter(Boolean).join(" &nbsp;·&nbsp; ");
+  return `<div class="dsign">
+    <div class="siglab">Authorized signature</div>
+    <div class="sigline"></div>
+    <div class="nm">${esc(orPH(g.name))}</div>
+    ${has(g.title)? `<div>${esc(g.title)}</div>` : ""}
+    ${contact? `<div>${contact}</div>` : ""}
+  </div>`;
+}
+function docTerms(from,to){
+  const list = (DB.company.terms||[]).slice(from,to);
+  if(!list.length) return "";
+  return `<div class="dsec">Terms &amp; Conditions</div>
+  <div class="dterms"><ol start="${from+1}">${list.map(t=>`<li>${esc(t)}</li>`).join("")}</ol></div>`;
+}
+function docFooter(page,total){
+  const C = DB.company;
+  const d = today();
+  const sep = '<span class="sep">|</span>';
+  return `<div class="dfoot">
+    <div class="l1"><span>Official Business Name: <b>${esc(companyName())}</b></span>${sep}<span>Date: <b>${dmy(d)}</b></span>${sep}<span>Hijri Date: <b>${esc(hijri(d))}</b></span></div>
+    <div class="l2"><span>CR N°: <b>${esc(orPH(C.cr))}</b></span>${sep}<span>VAT N°: <b>${esc(orPH(C.vat))}</b></span>${sep}<span>Class: <b>${esc(orPH(C.cls))}</b></span>${sep}<span>LIC N°: <b>${esc(orPH(C.lic))}</b></span><span class="pg">Page ${page} of ${total}</span></div>
+  </div>`;
+}
+function buildSheets(b, kind){
+  /* one A4 sheet per document: every field and every term, compacted to fit */
+  const nTerms = (DB.company.terms||[]).length;
+  const head = docHeader(b, kind) + (kind==="conf" ? docIntro() : "") + docKV(b) + docTable(b, kind) + (kind==="conf" ? docTotals(b) : "") + docBank() + docHotelDetails() + docSign();
+  return `<div class="sheet">${head + docTerms(0, nTerms)}${docFooter(1,1)}</div>`;
+}
+
+function fitDocs(){
+  const prev = [...document.querySelectorAll(".pvwrap .sheet")];
+  const pr = [...document.querySelectorAll("#printRoot .sheet")];
+  prev.forEach((sh,i)=>{
+    const foot = sh.querySelector(".dfoot");
+    if(!foot) return;
+    const contentBottom = ()=>{ const st = sh.getBoundingClientRect().top; let m = 0;
+      [...sh.children].forEach(k=>{ if(k.classList.contains("dfoot")) return; const r = k.getBoundingClientRect(); if(r.height>0) m = Math.max(m, r.bottom - st); }); return m; };
+    const limit = ()=> foot.getBoundingClientRect().top - sh.getBoundingClientRect().top - 8;
+    let step = 0;
+    while(contentBottom() > limit() && step < 4){
+      step++;
+      sh.classList.add("t"+step);
+      if(pr[i]) pr[i].classList.add("t"+step);
+    }
+  });
+}
+function showPrint(html, title, sub, fileName){
+  $("#printRoot").innerHTML = html;
+  $("#modalBox").innerHTML = `<div class="row" style="margin-bottom:10px">
+      <b>${esc(title)}</b><span class="small muted">${esc(sub||"")}</span>
+      <div class="spacer"></div>
+      <button class="btn pri" onclick="window.print()">Save PDF</button>
+      <button class="btn" onclick="closeModal()">Close</button>
+    </div>
+    <div class="note" style="margin-bottom:8px">In the print dialog: Destination = “Save as PDF”, Paper = A4, Margins = “None”, and untick “Headers and footers” so the page URL and date do not print across the top of the document.</div>
+    <div class="pvwrap">${html}</div>`;
+  $("#modal").classList.add("on");
+  try{ fitDocs(); }catch(e){}
+  const base = document.title;
+  document.title = fileName || title;
+  window.onafterprint = ()=>{ document.title = base; };
+}
+function issue(id, kind){
+  const b = DB.bookings.find(x=>x.id===id);
+  if(!b) return;
+  if(!readyDocs(b)){ toast("Record the payment and confirm the booking before issuing the document"); return; }
+  const title = kind==="conf" ? "Confirmation" : "Voucher";
+  showPrint(buildSheets(b, kind), title,
+    b.id+" · "+b.clientName+" · "+dmy(b.checkIn)+" → "+dmy(b.checkOut),
+    (kind==="conf" ? "Confirmation-" : "Voucher-") + b.id);
+}
+
+/* ---------- monthly report sheet ---------- */
+function reportRows(m){
+  const rows = DB.bookings.filter(b=> bookingMonth(b,FILTER.mode)===m);
+  return rows.slice().sort((a,b)=> String(a.bookingDate||"").localeCompare(String(b.bookingDate||"")) || String(a.id).localeCompare(String(b.id)));
+}
+function reportFigures(rows){
+  const cost = rows.reduce((a,b)=>a+num(b.supplierCost),0);
+  const sell = rows.reduce((a,b)=>a+selling(b),0);
+  return { cost, sell, profit: sell-cost, paid: rows.filter(isPaid).reduce((a,b)=>a+selling(b),0) };
+}
+function reportHeader(m){
+  const C = DB.company;
+  return `<div class="dh">
+    <div class="lg">${brandLogoHTML()}</div>
+    <div class="ttl">
+      <h1>MONTHLY REPORT</h1>
+      <div class="sub">Hotel Bookings — ${esc(monthLabel(m))}</div>
+      <div class="st">Grouped by ${FILTER.mode==="stay"?"stay date":"booking date"}</div>
+      <div class="hn">${esc(companyName())}</div>
+      <div class="ad">${esc(orPH(C.address))}</div>
+      <div class="ph">Phone: ${esc(orPH(C.phone))}</div>
+    </div>
+  </div>`;
+}
+function reportSummary(f){
+  const cell = (k,v,hero)=> `<div class="s${hero?" hero":""}"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+  return `<div class="dsum">
+    ${cell("Bookings", f.n)}
+    ${cell("Total cost", fmt(f.cost))}
+    ${cell("Total selling", fmt(f.sell))}
+    ${cell("Total profit", fmt(f.profit), true)}
+    ${cell("Collected from clients", fmt(f.paid))}
+  </div>`;
+}
+function reportTable(rows){
+  if(!rows.length) return `<div class="dnone">No bookings in this month.</div>`;
+  return `<table class="dt sm"><thead><tr>
+      <th style="width:13mm">No.</th><th style="width:18mm">Booking date</th><th>Client</th><th>Hotel</th>
+      <th style="width:18mm">Check-in</th><th style="width:18mm">Check-out</th><th style="width:11mm">Nights</th>
+      <th style="width:19mm">Cost</th><th style="width:19mm">Selling</th><th style="width:19mm">Profit</th><th style="width:20mm">Payment</th>
+    </tr></thead><tbody>
+    ${rows.map(b=>`<tr>
+      <td>${esc(b.id)}</td>
+      <td>${dmy(b.bookingDate)}</td>
+      <td class="t" dir="auto">${esc(b.clientName||"")}</td>
+      <td class="t" dir="auto">${esc(b.hotelName||"")}${has(b.city)? " · "+esc(b.city):""}</td>
+      <td>${dmy(b.checkIn)}</td>
+      <td>${dmy(b.checkOut)}</td>
+      <td>${b.nights||0}</td>
+      <td>${fmt(num(b.supplierCost))}</td>
+      <td>${fmt(selling(b))}</td>
+      <td>${fmt(selling(b)-num(b.supplierCost))}</td>
+      <td>${isPaid(b)? dmy(b.paymentDate) : "Unpaid"}</td>
+    </tr>`).join("")}
+    </tbody></table>`;
+}
+function buildReportSheets(m){
+  const rows = reportRows(m);
+  const grows = reportGroupRows(m);
+  const gf = groupFigures(grows);
+  const f = reportFigures(rows); f.n = rows.length;
+  const perPage = 20;
+  const chunks = [];
+  for(let i=0;i<rows.length;i+=perPage) chunks.push(rows.slice(i,i+perPage));
+  if(!chunks.length) chunks.push([]);
+  const total = chunks.length;
+  return chunks.map((chunk,i)=>`<div class="sheet">
+    ${reportHeader(m)}
+    ${i===0 ? reportSummary(f) : ""}
+    <div class="dsec">${i===0? "Bookings in this month" : "Bookings in this month (continued)"}</div>
+    ${reportTable(chunk)}
+    ${i===total-1 && rows.length ? `<table class="dtot" style="margin-top:0">
+      <tr><td class="k">Total cost (individual)</td><td class="v">${fmt(f.cost)}</td></tr>
+      <tr><td class="k">Total selling (individual)</td><td class="v">${fmt(f.sell)}</td></tr>
+      <tr class="grand"><td class="k">Total profit (individual)</td><td class="v">${fmt(f.profit)}</td></tr>
+    </table>` : ""}
+    ${i===total-1 ? `<div class="dsec">Group bookings in this month · ${gf.n} group${gf.n===1?"":"s"} · ${gf.rooms} rooms · ${gf.pax} pax</div>
+      ${reportGroupTable(grows)}
+      ${grows.length ? `<table class="dtot" style="margin-top:0">
+        <tr><td class="k">Total cost (groups)</td><td class="v">${fmt(gf.cost)}</td></tr>
+        <tr><td class="k">Total selling (groups)</td><td class="v">${fmt(gf.sell)}</td></tr>
+        <tr><td class="k">Total profit (groups)</td><td class="v">${fmt(gf.profit)}</td></tr>
+        <tr class="grand"><td class="k">Total profit, individual and groups</td><td class="v">${fmt(f.profit+gf.profit)}</td></tr>
+      </table>` : `<table class="dtot" style="margin-top:0"><tr class="grand"><td class="k">Total profit, individual and groups</td><td class="v">${fmt(f.profit+gf.profit)}</td></tr></table>`}` : ""}
+    ${i===total-1 ? `<div class="rsig">
+      <div><span class="lab">Prepared by</span><span class="line"></span></div>
+      <div><span class="lab">Approved by</span><span class="line"></span></div>
+    </div>` : ""}
+    ${docFooter(i+1,total)}
+  </div>`).join("");
+}
+function issueReport(){
+  const months = allMonths();
+  const m = FILTER.month || (months[0]||monthKey(today()));
+  const rows = reportRows(m);
+  if(!rows.length){ toast("No bookings in this month"); return; }
+  showPrint(buildReportSheets(m), "Monthly report",
+    monthLabel(m)+" · "+rows.length+" bookings · profit "+fmt(reportFigures(rows).profit),
+    "Monthly-report-"+m);
+}
+function closeModal(){ $("#modal").classList.remove("on"); }
+
+/* ============================ 6) Company and data ============================ */
+function missingFields(){
+  const C=DB.company, m=[];
+  const chk=(v,label)=>{ if(!has(v)) m.push(label); };
+  chk(C.nameEn,"Company name"); chk(C.address,"Address"); chk(C.phone,"Company phone");
+  chk(C.email,"Company email"); chk(C.cr,"CR number"); chk(C.vat,"VAT number");
+  chk(C.lic,"LIC number"); chk(C.logo,"Logo");
+  chk(C.bank.name,"Bank name"); chk(C.bank.accountName,"Account name"); chk(C.bank.account,"Account number");
+  chk(C.bank.iban,"IBAN"); chk(C.bank.swift,"Swift Code");
+  chk(C.sign.name,"Signatory name"); chk(C.sign.email,"Signatory email");
+  return m;
+}
+function viewCompany(){
+  const C = DB.company;
+  const f = (id,label,val,ph)=>`<label class="f">${label}<input id="${id}" value="${esc(val)}" placeholder="${esc(ph||"")}"></label>`;
+  const miss = missingFields();
+  return `
+  <div class="card" id="companyCard"><h2>Company settings<span class="sub">Everything here prints on the voucher and the confirmation</span></h2>
+  <div class="body">
+    ${miss.length? `<div class="note" style="margin-bottom:12px">Fields not set yet, printed on the documents as ${PH}: <b>${miss.map(esc).join(" · ")}</b></div>` : `<div class="note" style="margin-bottom:12px">All fields are complete.</div>`}
+    <div class="grid">
+      ${f("c_nameEn","Trade name (English)",C.nameEn,"ÉLAN TRAVEL")}
+      ${f("c_nameAr","Name in Arabic",C.nameAr)}
+      ${f("c_addr","Address",C.address)}
+      ${f("c_phone","Phone",C.phone)}
+      ${f("c_email","Email",C.email)}
+      ${f("c_web","Website",C.website)}
+      ${f("c_cr","CR number",C.cr)}
+      ${f("c_vat","VAT number",C.vat)}
+      ${f("c_lic","LIC number",C.lic)}
+      ${f("c_cls","Class",C.cls,"Travel & Tourism")}
+      ${f("c_cur","Currency",C.currency,"SAR")}
+    </div>
+    <div class="row" style="margin:12px 0 6px"><b class="small">Logo</b>
+      <input type="file" id="c_logo" accept="image/*" class="nativefile">
+      <button class="btn" type="button" onclick="document.getElementById('c_logo').click()">Choose logo</button>
+      <span class="small muted" id="logoName">${LOGO_NAME ? esc(LOGO_NAME) : (C.logo ? "Current logo saved" : "No logo selected")}</span>
+      <button class="btn sm" onclick="clearLogo()">Remove logo</button>
+      <span class="small muted">PNG or JPG, stored inside the file itself (Base64).</span>
+    </div>
+    <div class="dsec" style="margin-top:14px">Bank Details</div>
+    <div class="grid">
+      ${f("k_name","Bank name",C.bank.name)}
+      ${f("k_accname","Account name",C.bank.accountName)}
+      ${f("k_acc","Account number",C.bank.account)}
+      ${f("k_iban","IBAN",C.bank.iban)}
+      ${f("k_swift","Swift Code",C.bank.swift)}
+    </div>
+    <div class="dsec" style="margin-top:14px">Signature and hotel policy</div>
+    <div class="grid">
+      ${f("s_name","Signatory name",C.sign.name)}
+      ${f("s_title","Job title",C.sign.title)}
+      ${f("s_email","Signatory email",C.sign.email)}
+      ${f("s_phone","Signatory phone",C.sign.phone)}
+      ${f("c_child","Children note",C.childrenNote)}
+      ${f("c_cin","Check-in time",C.checkIn,"00:00:00")}
+      ${f("c_cout","Check-out time",C.checkOut,"00:00:00")}
+    </div>
+    <div class="dsec" style="margin-top:14px">Terms &amp; Conditions <span class="small muted" style="font-weight:400">— one clause per line</span></div>
+    <textarea id="c_terms" style="width:100%;min-height:180px;border:1px solid var(--line);border-radius:8px;padding:10px;direction:ltr;font-size:12px">${esc((C.terms||[]).join("\n"))}</textarea>
+    <div class="row formactions" style="margin-top:12px">
+      <button class="btn pri" onclick="saveCompany()">Save company details</button>
+      <div class="spacer"></div>
+      <span class="small muted">Stored on this device only.</span>
+    </div>
+  </div></div>`;
+}
+function saveCompany(){
+  const v = id => ($("#"+id)||{}).value || "";
+  const C = DB.company;
+  C.nameEn=v("c_nameEn"); C.nameAr=v("c_nameAr"); C.address=v("c_addr"); C.phone=v("c_phone");
+  C.email=v("c_email"); C.website=v("c_web"); C.cr=v("c_cr"); C.vat=v("c_vat"); C.lic=v("c_lic");
+  C.cls=v("c_cls"); C.currency=v("c_cur")||"SAR";
+  C.bank = { name:v("k_name"), accountName:v("k_accname"), account:v("k_acc"), iban:v("k_iban"), swift:v("k_swift") };
+  C.sign = { name:v("s_name"), title:v("s_title"), email:v("s_email"), phone:v("s_phone") };
+  C.childrenNote=v("c_child"); C.checkIn=v("c_cin"); C.checkOut=v("c_cout");
+  const terms = v("c_terms").split("\n").map(x=>x.trim()).filter(Boolean);
+  C.terms = terms.length? terms : TERMS.slice();
+  save(); toast("Company details saved"); render();
+}
+let LOGO_NAME = "";
+function clearLogo(){ DB.company.logo=""; save(); render(); toast("Logo removed"); }
+function viewData(){
+  return `
+  <div class="card"><h2>Backup &amp; import<span class="sub">All data stays on this device</span></h2>
+  <div class="body">
+    <p class="small muted">Bookings and company details are stored, encrypted, in this browser on this device. Take a backup regularly; it can be carried to another device. The JSON backup is <b>not</b> encrypted, so keep it somewhere safe.</p>
+    <div class="row">
+      <button class="btn pri" onclick="exportJSON()">Download JSON backup</button>
+      <label class="btn" style="cursor:pointer">Import JSON backup<input type="file" id="imp" accept=".json" class="nativefile"></label>
+      <div class="spacer"></div>
+      <button class="btn" onclick="wipe()">Erase all data</button>
+    </div>
+    <div class="note" style="margin-top:12px">Bookings currently stored: <b>${DB.bookings.length}</b></div>
+  </div></div>`;
+}
+function exportJSON(){
+  const blob = new Blob([JSON.stringify(DB,null,2)],{type:"application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "ÉLAN-TRAVEL-backup-"+today()+".json";
+  a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+async function wipe(){
+  if(!await uiConfirm("Erase every booking and all company details from this device? This cannot be undone.", "Erase everything", "Cancel")) return;
+  DB = blankDB(); save(); render(); toast("All data erased");
+}
+
+/* ============================ 7) Security: passcode and encryption ============================ */
+const META_KEY = "elan_meta_v2", BLOB_KEY = "elan_blob_v2", FAIL_KEY = "elan_fail_v2", OLD_KEY = "elan_travel_v1";
+const ITER = 250000;
+const ENC = new TextEncoder(), DEC = new TextDecoder();
+let CRYPTO_KEY = null, META = null, STARTED = false;
+
+function b64(buf){ const b = new Uint8Array(buf); let out = "", CH = 0x8000; for(let i=0;i<b.length;i+=CH){ out += String.fromCharCode.apply(null, b.subarray(i,i+CH)); } return btoa(out); }
+function ub64(s){ const bin = atob(s), u = new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) u[i] = bin.charCodeAt(i); return u; }
+function storageOK(){ try{ localStorage.setItem("__elan_t","1"); localStorage.removeItem("__elan_t"); return true; }catch(e){ return false; } }
+/* Some browsers refuse browser storage to a local file. The app must still open,
+   so every read and write goes through this shim: real storage when it is allowed,
+   memory for the session when it is not. */
+const MEMSTORE = {};
+const STORE = {
+  get(k){ try{ return localStorage.getItem(k); }catch(e){ return Object.prototype.hasOwnProperty.call(MEMSTORE,k) ? MEMSTORE[k] : null; } },
+  set(k,v){ try{ localStorage.setItem(k, v); }catch(e){ MEMSTORE[k] = String(v); } },
+  del(k){ try{ localStorage.removeItem(k); }catch(e){ delete MEMSTORE[k]; } }
+};
+let PERSIST = true;
+let NOENC = false;   /* true only on a browser that will not run the built-in crypto */
+function cryptoOK(){ return !!(window.crypto && window.crypto.subtle && window.crypto.getRandomValues); }
+
+async function deriveKey(pass, saltB64, iter){
+  const base = await crypto.subtle.importKey("raw", ENC.encode(pass), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2", salt:ub64(saltB64), iterations:iter, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["encrypt","decrypt"]);
+}
+async function encDB(obj, key){
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({name:"AES-GCM", iv}, key, ENC.encode(JSON.stringify(obj)));
+  return { v:2, iv:b64(iv), ct:b64(ct) };
+}
+async function decDB(blob, key){
+  const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:ub64(blob.iv)}, key, ub64(blob.ct));
+  return JSON.parse(DEC.decode(pt));
+}
+function getMeta(){ try{ return JSON.parse(STORE.get(META_KEY)||"null"); }catch(e){ return null; } }
+function setMeta(m){ STORE.set(META_KEY, JSON.stringify(m)); META = m; }
+function getFails(){ try{ const a = JSON.parse(STORE.get(FAIL_KEY)||"[]"); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+function pushFail(reason){ const a = getFails(); a.push({t:new Date().toISOString(), r:reason||"Wrong passcode"}); STORE.set(FAIL_KEY, JSON.stringify(a.slice(-200))); }
+
+async function persist(){
+  if(NOENC || (META && META.plain)){
+    try{ STORE.set(BLOB_KEY, JSON.stringify({ v:1, plain:true, data:DB })); return true; }
+    catch(e){ toast("Could not save to this device"); return false; }
+  }
+  if(!CRYPTO_KEY) return false;
+  try{ const blob = await encDB(DB, CRYPTO_KEY); STORE.set(BLOB_KEY, JSON.stringify(blob)); return true; }
+  catch(e){ toast("Could not save to this device"); return false; }
+}
+function save(){ persist(); }
+
+function nightsTxt(n){ n = Number(n)||0; return n+" "+(n===1?"night":"nights"); }
+function stamp(iso){ if(!iso) return "—"; const d = new Date(iso); if(isNaN(d)) return "—"; const p = n=>String(n).padStart(2,"0"); return p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear()+" · "+p(d.getHours())+":"+p(d.getMinutes()); }
+function failsSinceOk(){ const f = getFails(), lo = META && META.lastOk; return lo ? f.filter(x=>x.t > lo) : f.slice(); }
+function lockMsg(t, kind){ const el = $("#lockMsg"); if(!el) return; el.textContent = t; el.className = "lockmsg " + (kind||"bad"); }
+
+function showLock(){ document.body.classList.add("locked"); const t=$("#toast"); if(t){ t.classList.remove("on"); t.textContent=""; } const l=$("#lock"); if(l) l.style.display="flex"; }
+function hideLock(){ document.body.classList.remove("locked"); const l=$("#lock"); if(l) l.style.display="none"; }
+
+function renderSetup(){
+  const warn = NOENC ? '<div class="alert"><b>This browser cannot run the encryption</b>Its built-in cryptography is not available on this page, so the passcode and the encrypted store cannot be used here. You can still open the system and work normally; the data will be stored unencrypted on this device. Open the file in Chrome, Edge or Firefox for the protected version.</div>' : '';
+  $("#lockBody").innerHTML = `
+  ${warn}
+  <h1>Set a passcode</h1>
+  <p class="lead">This passcode encrypts every booking and every company detail on this device. Nothing leaves the computer, and the passcode itself is never stored.</p>
+  <label class="f">Passcode<input id="setPass" type="password" autocomplete="new-password" autofocus></label>
+  <label class="f">Repeat passcode<input id="setPass2" type="password" autocomplete="new-password"></label>
+  <div class="note warn">If this passcode is lost, the data cannot be recovered. There is no reset, no email, no master key. Six characters minimum.</div>
+  <label class="chk"><input type="checkbox" id="setAck"> I understand that a lost passcode means lost data.</label>
+  <div id="lockMsg" class="lockmsg"></div>
+  <button class="btn pri wide" id="setGo" onclick="createVault()">Create and open</button>
+  ${NOENC? '<button class="btn wide" style="margin-top:8px" onclick="createPlain()">Open without a passcode</button>' : ''}`;
+  ["setPass","setPass2"].forEach(id=>{ const el=$("#"+id); if(el) el.addEventListener("keydown", e=>{ if(e.key==="Enter") createVault(); }); });
+}
+
+function createPlain(){
+  NOENC = true;
+  let data;
+  const legacy = STORE.get(OLD_KEY);
+  if(legacy){ try{ data = normalize(JSON.parse(legacy)); }catch(e){ data = freshDB(); } } else data = freshDB();
+  const existing = STORE.get(BLOB_KEY);
+  if(existing){ try{ const p = JSON.parse(existing); if(p && p.plain && p.data) data = normalize(p.data); }catch(e){} }
+  DB = data;
+  STORE.set(BLOB_KEY, JSON.stringify({ v:1, plain:true, data:DB }));
+  STORE.del(OLD_KEY);
+  setMeta({ v:1, plain:true, created:new Date().toISOString(), lastOk:new Date().toISOString(), failStreak:0, lockUntil:0 });
+  hideLock(); startApp();
+}
+
+async function createVault(){
+  const p = ($("#setPass")||{}).value || "", p2 = ($("#setPass2")||{}).value || "";
+  if(!$("#setAck").checked) return lockMsg("Please tick the box to confirm you understand the passcode cannot be recovered.");
+  if(p.length < 6) return lockMsg("Use at least 6 characters.");
+  if(p !== p2) return lockMsg("The two passcodes do not match.");
+  const btn = $("#setGo"); btn.disabled = true; lockMsg("Encrypting…","info");
+  try{
+    const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
+    const key = await deriveKey(p, salt, ITER);
+    let data;
+    const legacy = STORE.get(OLD_KEY);
+    if(legacy){ try{ data = normalize(JSON.parse(legacy)); }catch(e){ data = freshDB(); } }
+    else data = freshDB();
+    CRYPTO_KEY = key; DB = data;
+    const blob = await encDB(DB, key);
+    STORE.set(BLOB_KEY, JSON.stringify(blob));
+    STORE.del(OLD_KEY);
+    setMeta({ v:2, salt, iter:ITER, created:new Date().toISOString(), lastOk:new Date().toISOString(), failStreak:0, lockUntil:0 });
+    hideLock(); startApp();
+  }catch(e){
+    btn.disabled = false;
+    lockMsg("Could not create the passcode: " + (e && e.message ? e.message : "unknown error"));
+  }
+}
+
+function renderUnlock(){
+  const fails = getFails(), lo = META && META.lastOk;
+  const since = lo ? fails.filter(f=>f.t > lo) : fails.slice();
+  const recent = since.slice(-3).reverse();
+  let banner = "";
+  if(since.length){
+    banner = `<div class="alert"><b>${since.length} failed unlock attempt${since.length>1?"s":""} since the last successful open</b>
+      <ul>${recent.map(f=>`<li>${stamp(f.t)} — ${esc(f.r||"Wrong passcode")}</li>`).join("")}</ul>
+      <span class="okline">Last successful open: ${stamp(lo)}</span></div>`;
+  }
+  const until = META && META.lockUntil ? META.lockUntil : 0;
+  const wait = Math.max(0, Math.ceil((until - Date.now())/1000));
+  if(META && META.plain){
+    $("#lockBody").innerHTML = `<div class="alert"><b>This copy is not encrypted</b>It was created on a browser that could not run the built-in cryptography, so no passcode is used here. Open the file in Chrome, Edge or Firefox for the protected version.</div>
+      <h1>Open the system</h1>
+      <button class="btn pri wide" onclick="openPlain()">Open</button>`;
+    return;
+  }
+  $("#lockBody").innerHTML = `
+  ${banner}
+  <h1>Enter passcode</h1>
+  <p class="lead">${since.length ? "" : `Last successful open: ${stamp(lo)}`}</p>
+  <label class="f">Passcode<input id="lockPass" type="password" autocomplete="current-password" autofocus ${wait?"disabled":""}></label>
+  <div id="lockMsg" class="lockmsg">${wait? "Too many failed attempts. Wait "+wait+" seconds." : ""}</div>
+  <button class="btn pri wide" id="lockGo" onclick="tryUnlock()" ${wait?"disabled":""}>Unlock</button>
+  <div style="margin-top:12px;font-size:11.5px;color:var(--ink3)">
+    Forgot the passcode? <a href="#" onclick="forgot();return false">The data cannot be recovered</a> — the only option is to erase it and start again.
+  </div>`;
+  const el = $("#lockPass"); if(el) el.addEventListener("keydown", e=>{ if(e.key==="Enter") tryUnlock(); });
+  if(wait) setTimeout(()=>{ if(document.body.classList.contains("locked")) renderUnlock(); }, 1000);
+}
+
+async function tryUnlock(){
+  if(META && META.plain){ openPlain(); return; }
+  const el = $("#lockPass"); const pass = el ? el.value : "";
+  const btn = $("#lockGo");
+  if(!pass){ lockMsg("Enter the passcode."); return; }
+  if(META && META.lockUntil && Date.now() < META.lockUntil) return;
+  if(btn) btn.disabled = true;
+  lockMsg("Checking…","info");
+  try{
+    const raw = STORE.get(BLOB_KEY);
+    if(!raw) throw new Error("no data stored on this device");
+    const key = await deriveKey(pass, META.salt, META.iter || ITER);
+    const data = await decDB(JSON.parse(raw), key);
+    CRYPTO_KEY = key; DB = normalize(data);
+    setMeta(Object.assign({}, META, { lastOk:new Date().toISOString(), failStreak:0, lockUntil:0 }));
+    hideLock(); startApp();
+  }catch(e){
+    pushFail("Wrong passcode");
+    const m = getMeta() || META || {};
+    m.failStreak = (m.failStreak||0) + 1;
+    if(m.failStreak >= 5){ m.lockUntil = Date.now() + Math.min(300, 30 * Math.pow(2, m.failStreak-5)) * 1000; }
+    setMeta(m);
+    renderUnlock();
+    lockMsg("Wrong passcode. Attempt " + m.failStreak + " recorded with its time.");
+  }
+}
+
+function openPlain(){
+  const raw = STORE.get(BLOB_KEY);
+  try{
+    const p = JSON.parse(raw||"null");
+    DB = normalize(p && p.data ? p.data : (p||{}));
+  }catch(e){ DB = freshDB(); }
+  NOENC = true;
+  setMeta(Object.assign({}, META, { lastOk:new Date().toISOString() }));
+  hideLock(); startApp();
+}
+
+function lockNow(){
+  CRYPTO_KEY = null; DB = blankDB(); EDIT = null;
+  const v = $("#view"); if(v) v.innerHTML = "";
+  META = getMeta();
+  renderUnlock(); showLock();
+}
+
+async function forgot(){
+  const n = getFails().length;
+  const yes = await uiConfirm("There is no way to recover the passcode, and therefore no way to recover the encrypted bookings.\n\nThe only option is to erase everything on this device and start again.\n\nErase all data now?", "Erase everything", "Cancel");
+  if(!yes) return;
+  const again = await uiConfirm("Last check: erase all bookings, company details and the passcode from this device?", "Erase now", "Cancel");
+  if(!again) return;
+  [META_KEY, BLOB_KEY, FAIL_KEY, OLD_KEY].forEach(k=>{ STORE.del(k); });
+  location.reload();
+}
+
+async function changePass(){
+  const cur = ($("#pCur")||{}).value||"", n1 = ($("#pNew")||{}).value||"", n2 = ($("#pNew2")||{}).value||"";
+  const msg = (t,k)=>{ const el = $("#secMsg"); if(el){ el.textContent = t; el.className = "lockmsg " + (k||"bad"); } };
+  if(n1.length < 6) return msg("Use at least 6 characters.");
+  if(n1 !== n2) return msg("The two new passcodes do not match.");
+  msg("Re-encrypting…","info");
+  try{
+    const raw = STORE.get(BLOB_KEY);
+    const curKey = await deriveKey(cur, META.salt, META.iter || ITER);
+    await decDB(JSON.parse(raw), curKey);
+    const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
+    const key = await deriveKey(n1, salt, ITER);
+    const blob = await encDB(DB, key);
+    STORE.set(BLOB_KEY, JSON.stringify(blob));
+    CRYPTO_KEY = key;
+    setMeta(Object.assign({}, META, { salt, iter:ITER, changed:new Date().toISOString() }));
+    $("#pCur").value = $("#pNew").value = $("#pNew2").value = "";
+    msg("Passcode changed. Use the new one next time you open the system.","ok");
+  }catch(e){
+    pushFail("Wrong passcode on change");
+    msg("The current passcode is wrong.");
+  }
+}
+
+function viewSecurity(){
+  const fails = getFails().slice().reverse();
+  const since = failsSinceOk().length;
+  const rows = fails.length ? fails.map(f=>`<tr><td>${stamp(f.t)}</td><td>${esc(f.r||"Wrong passcode")}</td></tr>`).join("")
+                            : `<tr><td colspan="2" class="muted">No failed attempts recorded.</td></tr>`;
+  return `
+  <div class="card"><h2>Security<span class="sub">Passcode and encrypted storage</span></h2><div class="body">
+    ${(NOENC||(META&&META.plain))? '<div class="alert"><b>Encryption is off in this copy</b>It was created on a browser that would not run the built-in cryptography, so the passcode and encryption are not active and the data is stored as plain text on this device. Open the file in Chrome, Edge or Firefox for the protected version.</div>' : ''}
+    <div class="tiles" style="margin-bottom:14px">
+      <div class="tile"><div class="k">Last successful open</div><div class="v" style="font-size:14px">${stamp(META&&META.lastOk)}</div></div>
+      <div class="tile"><div class="k">Failed attempts since then</div><div class="v" style="font-size:14px">${since}</div></div>
+      <div class="tile"><div class="k">Failed attempts on record</div><div class="v" style="font-size:14px">${fails.length}</div></div>
+      <div class="tile"><div class="k">Encryption</div><div class="v" style="font-size:14px">AES-256-GCM</div></div>
+    </div>
+    <div class="row" style="margin-bottom:6px">${(NOENC||(META&&META.plain))?"":`<button class="btn" onclick="lockNow()">Lock now</button>`}</div>
+    <div class="dsec" style="margin-top:14px">Change the passcode</div>
+    <div class="grid">
+      <label class="f">Current passcode<input id="pCur" type="password" autocomplete="current-password"></label>
+      <label class="f">New passcode<input id="pNew" type="password" autocomplete="new-password"></label>
+      <label class="f">Repeat new passcode<input id="pNew2" type="password" autocomplete="new-password"></label>
+    </div>
+    <div id="secMsg" class="lockmsg"></div>
+    <div class="row" style="margin-top:8px"><button class="btn pri" onclick="changePass()">Change passcode</button></div>
+    <p class="small muted" style="margin:10px 0 0">Changing the passcode re-encrypts the whole file of bookings with a new key. The old passcode stops working immediately.</p>
+  </div></div>
+  <div class="card"><h2>Failed unlock attempts<span class="sub">newest first</span></h2><div class="body" style="padding:0">
+    <table class="t"><thead><tr><th>Date and time</th><th>Result</th></tr></thead><tbody>${rows}</tbody></table>
+  </div></div>
+  <div class="card"><h2>What is protected, and what is not</h2><div class="body">
+    <div class="secstate">
+      <h4>Protected</h4>
+      <ul>
+        <li>Every booking, client name, price and company detail is stored <b>encrypted</b> on this device. The key is derived from your passcode with PBKDF2-SHA-256 (250,000 rounds) and the data is sealed with AES-256-GCM. Without the passcode the stored data is unreadable, and there is no recovery route if the passcode is lost.</li>
+        <li>Five wrong passcodes in a row trigger a waiting period that grows with each further failure, up to five minutes.</li>
+        <li>Every failed attempt is recorded with its date and time, and the next time the system opens you see a warning naming them.</li>
+        <li>Nothing is sent anywhere: no server, no account, no network connection of any kind.</li>
+      </ul>
+      <h4>Not protected</h4>
+      <ul>
+        <li>The program file itself is plain HTML and JavaScript. Anyone who has the file can read all of its code, and could alter it to try to capture the passcode the next time it is typed.</li>
+        <li>The bookings live in this browser's storage on this computer, not inside the file. Copying the file does not copy any data, and copying the browser profile does.</li>
+        <li>The failed-attempt log and the last-open time are stored outside the encrypted part, because they have to be readable before anyone unlocks. Someone with access to this computer and the browser's developer tools can edit or delete them. They are a record and a deterrent, not a lock.</li>
+        <li>Whoever knows the passcode has everything. There is no per-user account, no revocation, and no remote wipe.</li>
+        <li>The JSON backup file is not encrypted. Keep it somewhere safe.</li>
+        <li>Anyone using this same computer and browser profile can keep guessing the passcode offline; a long passcode is the real defence.</li>
+      </ul>
+    </div>
+  </div></div>`;
+}
+
+
+/* ============================ Group bookings ============================ */
+function seedGroups(){
+  return [
+    { id:"GR-0001", groupName:"Al Noor Family Group", contactName:"Turki Al Otaibi", contactPhone:"+966506667788",
+      hotelName:"Al Nakheel Hotel", hotelAddress:"Al Olaya District, Riyadh", hotelPhone:"+966113334455", city:"Riyadh",
+      roomType:"Double", meal:"Breakfast", checkIn:"2026-12-18", checkOut:"2026-12-21", nights:3, roomCount:3, pax:6,
+      employee:"Ahmed Salem", bookingDate:"2026-12-05", paymentDate:"2026-12-06", supplierCost:4200, profit:900,
+      currency:"SAR", status:"confirmed", notes:"Late check-out requested for one room.",
+      rooming:[
+        {label:"1204", type:"Double", occ:2, names:"Turki Al Otaibi, Hessa Al Otaibi"},
+        {label:"1205", type:"Double", occ:2, names:"Mishal Al Otaibi, Reem Al Otaibi"},
+        {label:"1206", type:"Twin", occ:2, names:"Bader Al Otaibi, Lama Al Otaibi"}
+      ] },
+    { id:"GR-0002", groupName:"Gulf Schools Trip", contactName:"Maha Al Dosari", contactPhone:"+966507778899",
+      hotelName:"Al Bahr Hotel", hotelAddress:"Jeddah Corniche, Jeddah", hotelPhone:"+966122223344", city:"Jeddah",
+      roomType:"Twin", meal:"Half Board", checkIn:"2026-12-26", checkOut:"2026-12-29", nights:3, roomCount:4, pax:8,
+      employee:"Sara Ali", bookingDate:"2026-12-12", paymentDate:"", supplierCost:5600, profit:1200,
+      currency:"SAR", status:"draft", notes:"Rooming list to be confirmed by the school.",
+      rooming:[
+        {label:"1", type:"Twin", occ:2, names:"Yousef Al Harbi, Omar Al Harbi"},
+        {label:"2", type:"Twin", occ:2, names:"Sami Al Zahrani, Ziyad Al Zahrani"},
+        {label:"3", type:"Twin", occ:2, names:"Nawaf Al Shammari, Faisal Al Shammari"},
+        {label:"4", type:"Twin", occ:2, names:"Rakan Al Mutairi, Sultan Al Mutairi"}
+      ] }
+  ];
+}
+function blankGroup(){
+  return { id:"", groupName:"", contactName:"", contactPhone:"", hotelName:"", hotelAddress:"", hotelPhone:"", city:"",
+    roomType:"Double", meal:"Breakfast", checkIn:"", checkOut:"", nights:0, roomCount:1, pax:2, employee:"",
+    bookingDate:today(), paymentDate:"", supplierCost:"", profit:"", currency:(DB.company&&DB.company.currency)||"SAR",
+    status:"draft", notes:"", rooming:[] };
+}
+function gselling(g){ return num(g.supplierCost) + num(g.profit); }
+function gmonth(g){ return FILTER.mode==="stay" ? monthKey(g.checkIn) : monthKey(g.bookingDate); }
+function gpill(g){
+  const paid=isPaid(g), conf=isConfirmed(g);
+  return (paid&&conf) ? '<span class="pill ok">Confirmed &amp; paid</span>' : (conf ? '<span class="pill warn">Confirmed, unpaid</span>' : '<span class="pill grey">Pending</span>');
+}
+function roomingNames(r){ return String(r.names||"").split(",").map(x=>x.trim()).filter(Boolean); }
+function roomingTotals(rows){
+  rows = rows||[];
+  return { rooms: rows.length, names: rows.reduce((a,r)=>a+roomingNames(r).length,0), occ: rows.reduce((a,r)=>a+(parseInt(r.occ,10)||0),0) };
+}
+function roomingSummary(g){
+  const t = roomingTotals(g.rooming);
+  return t.rooms ? (t.rooms+" room"+(t.rooms===1?"":"s")+" · "+t.names+" name"+(t.names===1?"":"s")) : "No rooming list";
+}
+
+/* ---------- groups list ---------- */
+function viewGroups(){
+  let list = (DB.groups||[]).slice();
+  if(FILTER.gq){
+    const q = FILTER.gq.toLowerCase();
+    list = list.filter(g=> [g.groupName,g.hotelName,g.city,g.employee,g.id,g.contactName].join(" ").toLowerCase().includes(q));
+  }
+  if(FILTER.month) list = list.filter(g=> gmonth(g)===FILTER.month);
+  list.sort((a,b)=> (b.bookingDate||"").localeCompare(a.bookingDate||"") || String(b.id).localeCompare(String(a.id)));
+  const buckets = {};
+  list.forEach(g=>{ const k = gmonth(g)||""; (buckets[k]=buckets[k]||[]).push(g); });
+  const keys = Object.keys(buckets).sort().reverse();
+  const months = allMonths();
+  const tSell = list.reduce((a,g)=>a+gselling(g),0);
+  const tCost = list.reduce((a,g)=>a+num(g.supplierCost),0);
+  return `
+  <div class="card"><h2>Group bookings <span class="sub">${list.length} group${list.length===1?"":"s"} · Selling ${fmt(tSell)} · Cost ${fmt(tCost)} · Profit ${fmt(tSell-tCost)}</span></h2>
+  <div class="body">
+    <div class="row" style="margin-bottom:10px">
+      <label class="f" style="min-width:200px">Month
+        <select id="gfMonth">
+          <option value="">All months</option>
+          ${months.map(m=>`<option value="${m}" ${FILTER.month===m?"selected":""}>${monthLabel(m)}</option>`).join("")}
+        </select>
+      </label>
+      <label class="f" style="min-width:220px">Search
+        <input id="gfQ" value="${esc(FILTER.gq)}" placeholder="Group, hotel, contact or employee">
+      </label>
+      <div class="spacer"></div>
+      <button class="btn pri" onclick="openGroup(null)">+ New group</button>
+    </div>
+    <div class="swipehint">Swipe a table sideways to see the remaining columns.</div>
+    ${keys.length? keys.map(k=>{
+      const rows = buckets[k];
+      const c = rows.reduce((a,g)=>a+num(g.supplierCost),0);
+      const sl = rows.reduce((a,g)=>a+gselling(g),0);
+      const cards = rows.map(g=>{
+        const t = roomingTotals(g.rooming);
+        const ok = isPaid(g)&&isConfirmed(g);
+        return `<div class="bcard">
+          <div class="bc-top"><span class="bc-id">${esc(g.id)}</span>${gpill(g)}</div>
+          <div class="bc-client" dir="auto">${esc(g.groupName||"")}</div>
+          <div class="bc-hotel" dir="auto">${esc(g.hotelName||"")}${has(g.city)? " · "+esc(g.city):""}</div>
+          <div class="bc-grid">
+            <div><span class="k">Check-in</span><span class="v">${dmy(g.checkIn)}</span></div>
+            <div><span class="k">Check-out</span><span class="v">${dmy(g.checkOut)}</span></div>
+            <div><span class="k">Nights</span><span class="v">${g.nights||0}</span></div>
+            <div><span class="k">Rooms</span><span class="v">${g.roomCount||t.rooms}</span></div>
+            <div><span class="k">Pax</span><span class="v">${g.pax||0}</span></div>
+            <div><span class="k">Selling</span><span class="v">${fmt(gselling(g))}</span></div>
+            <div><span class="k">Profit</span><span class="v">${fmt(gselling(g)-num(g.supplierCost))}</span></div>
+            <div><span class="k">Employee</span><span class="v">${esc(g.employee||PH)}</span></div>
+          </div>
+          <div class="bc-foot">
+            <span class="bc-emp">${esc(roomingSummary(g))}</span>
+            <div class="bc-btns">
+              <button class="btn sm" onclick="openGroup('${esc(g.id)}')">Edit</button>
+              <button class="btn sm" ${ok?"":"disabled"} onclick="issueGroup('${esc(g.id)}','vouch')">Voucher</button>
+              <button class="btn sm" ${ok?"":"disabled"} onclick="issueGroup('${esc(g.id)}','conf')">Confirmation</button>
+            </div>
+          </div>
+        </div>`;
+      }).join("");
+      const table = `<div class="dtable"><table class="t"><thead><tr>
+          <th>No.</th><th>Group</th><th>Contact</th><th>Hotel</th><th>City</th><th class="n">Check-in</th><th class="n">Check-out</th><th class="n">Nights</th><th class="n">Rooms</th><th class="n">Pax</th><th class="n">Cost</th><th class="n">Selling</th><th class="n">Profit</th><th>Status</th><th>Documents</th>
+        </tr></thead><tbody>
+        ${rows.map(g=>`<tr>
+          <td class="n">${esc(g.id)}</td>
+          <td dir="auto">${esc(g.groupName)}</td>
+          <td dir="auto">${esc(g.contactName||"")}</td>
+          <td dir="auto">${esc(g.hotelName)}</td>
+          <td dir="auto">${esc(g.city||"")}</td>
+          <td class="n">${dmy(g.checkIn)}</td><td class="n">${dmy(g.checkOut)}</td><td class="n">${g.nights||0}</td>
+          <td class="n">${g.roomCount||0}</td><td class="n">${g.pax||0}</td>
+          <td class="n">${fmt(num(g.supplierCost))}</td><td class="n">${fmt(gselling(g))}</td><td class="n">${fmt(gselling(g)-num(g.supplierCost))}</td>
+          <td>${gpill(g)}</td>
+          <td><div class="row" style="gap:4px">
+            <button class="btn sm" onclick="openGroup('${esc(g.id)}')">Edit</button>
+            <button class="btn sm" ${(isPaid(g)&&isConfirmed(g))?"":"disabled"} onclick="issueGroup('${esc(g.id)}','vouch')">Voucher</button>
+            <button class="btn sm" ${(isPaid(g)&&isConfirmed(g))?"":"disabled"} onclick="issueGroup('${esc(g.id)}','conf')">Confirmation</button>
+          </div></td>
+        </tr>`).join("")}
+        </tbody></table></div>`;
+      return `<div class="mhead"><b>${monthLabel(k)}</b><span class="small muted">${rows.length} group${rows.length===1?"":"s"} · Selling ${fmt(sl)} · Profit ${fmt(sl-c)}</span></div>
+        <div class="mcards">${cards}</div>${table}`;
+    }).join("") : `<div class="muted" style="padding:12px">No group bookings${FILTER.month?" in this month":""}.</div>`}
+  </div></div>`;
+}
+
+/* ---------- group form ---------- */
+let GEDIT = null, GROOM = [], GROOM_READY = false;
+function openGroup(id){
+  GEDIT = id ? ((DB.groups||[]).find(x=>x.id===id)||null) : null;
+  const g = GEDIT || blankGroup();
+  GROOM = (g.rooming && g.rooming.length ? g.rooming : [{label:"",type:g.roomType||"Double",occ:2,names:""}])
+    .map(r=>({label:r.label||"", type:r.type||"Double", occ:r.occ||2, names:r.names||""}));
+  GROOM_READY = true;
+  setTab("gnew");
+}
+function roomingRowHTML(r,i){
+  const types = ["Single","Double","Twin","Triple","Quad","Suite"];
+  return `<div class="rmrow" data-i="${i}">
+    <input class="rm-lab" value="${esc(r.label||"")}" placeholder="Room no." aria-label="Room number">
+    <select class="rm-type" aria-label="Room type">${types.map(t=>`<option ${r.type===t?"selected":""}>${t}</option>`).join("")}</select>
+    <input class="rm-occ" type="number" min="1" max="6" value="${r.occ||2}" inputmode="numeric" aria-label="Occupancy">
+    <input class="rm-names" value="${esc(r.names||"")}" placeholder="Guest names, separated by commas" aria-label="Guest names">
+    <button type="button" class="btn sm rm-del">Remove</button>
+  </div>`;
+}
+function roomingBoxHTML(){ return GROOM.map((r,i)=>roomingRowHTML(r,i)).join(""); }
+function paintRooming(){
+  const box = $("#roomingRows"); if(!box) return;
+  box.innerHTML = roomingBoxHTML();
+  roomingCounts();
+}
+function roomingCounts(){
+  const el = $("#roomingCount"); if(!el) return;
+  const t = roomingTotals(GROOM);
+  const wantRooms = parseInt((($("#g_rooms")||{}).value)||"0",10)||0;
+  const wantPax = parseInt((($("#g_pax")||{}).value)||"0",10)||0;
+  const bits = [t.rooms+" room"+(t.rooms===1?"":"s")+" listed"+(wantRooms? " of "+wantRooms+" booked":"")];
+  bits.push(t.names+" guest name"+(t.names===1?"":"s")+" entered"+(wantPax? " of "+wantPax+" pax":""));
+  el.textContent = bits.join(" · ");
+  const mismatch = (wantRooms && t.rooms!==wantRooms) || (wantPax && t.names!==wantPax);
+  el.className = "small " + (mismatch ? "warnTxt" : "muted");
+}
+function recalcGroup(){
+  const n = nightsBetween((($("#g_in")||{}).value), (($("#g_out")||{}).value));
+  if($("#g_nights")) $("#g_nights").value = n;
+  const s = num((($("#g_cost")||{}).value)) + num((($("#g_profit")||{}).value));
+  if($("#g_sell")) $("#g_sell").value = fmt(s);
+  const h = $("#gHint"); if(h) h.textContent = n ? (n+" nights · average per night "+fmt(s/(n||1))+" "+((($("#g_cur")||{}).value)||"")) : "";
+  roomingCounts();
+}
+function viewGroupNew(){
+  if(!GROOM_READY){ openGroup(null); return ""; }
+  const g = GEDIT || blankGroup();
+  const sell = num(g.supplierCost)+num(g.profit);
+  return `
+  <div class="card formcard"><h2>${GEDIT?"Edit group "+esc(g.id):"New group booking"}<span class="sub">Empty fields print on the documents as ${PH}</span></h2>
+  <div class="body">
+    <div class="grid">
+      <label class="f">Group name<input id="g_name" value="${esc(g.groupName||"")}" placeholder="Group name"></label>
+      <label class="f">Contact person<input id="g_contact" value="${esc(g.contactName||"")}" placeholder="Who is handling the group"></label>
+      <label class="f">Contact phone<input id="g_phone" value="${esc(g.contactPhone||"")}"></label>
+      <label class="f">Hotel<input id="g_hotel" value="${esc(g.hotelName||"")}" placeholder="Hotel name"></label>
+      <label class="f">City<input id="g_city" value="${esc(g.city||"")}"></label>
+      <label class="f">Hotel address<input id="g_addr" value="${esc(g.hotelAddress||"")}"></label>
+      <label class="f">Hotel phone<input id="g_hphone" value="${esc(g.hotelPhone||"")}"></label>
+      <label class="f">Room type<input id="g_rtype" value="${esc(g.roomType||"")}" placeholder="Double / Twin / Suite"></label>
+      <label class="f">Meal basis<input id="g_meal" value="${esc(g.meal||"")}" placeholder="Breakfast / HB / RO"></label>
+      <label class="f">Check-in${dateField("g_in", g.checkIn)}</label>
+      <label class="f">Check-out${dateField("g_out", g.checkOut)}</label>
+      <label class="f">Nights<small>Calculated automatically</small><input id="g_nights" value="${g.nights||nightsBetween(g.checkIn,g.checkOut)}" readonly></label>
+      <label class="f">Number of rooms<input id="g_rooms" type="number" min="1" value="${g.roomCount||1}" inputmode="numeric"></label>
+      <label class="f">Total pax<input id="g_pax" type="number" min="1" value="${g.pax||2}" inputmode="numeric"></label>
+      <label class="f">Responsible employee<input id="g_emp" value="${esc(g.employee||"")}"></label>
+      <label class="f">Booking date${dateField("g_bdate", g.bookingDate)}</label>
+      <label class="f">Payment date<small>Empty = not paid</small>${dateField("g_pdate", g.paymentDate)}</label>
+      <label class="f">Supplier cost<input id="g_cost" value="${esc(g.supplierCost)}" inputmode="decimal"></label>
+      <label class="f">Profit<input id="g_profit" value="${esc(g.profit)}" inputmode="decimal"></label>
+      <label class="f">Selling price<small>Calculated automatically = cost + profit</small><input id="g_sell" value="${fmt(sell)}" readonly></label>
+      <label class="f">Currency<input id="g_cur" value="${esc(g.currency||"SAR")}"></label>
+      <label class="f">Booking status<select id="g_status">
+        <option value="draft" ${g.status==="draft"?"selected":""}>Pending</option>
+        <option value="confirmed" ${g.status==="confirmed"?"selected":""}>Confirmed</option>
+      </select></label>
+    </div>
+    <div class="dsec" style="margin-top:16px">Rooming list</div>
+    <div class="small muted" style="margin-bottom:8px">One row per room: room number or label, room type, how many guests sleep in it, and their names separated by commas.</div>
+    <div id="roomingRows">${roomingBoxHTML()}</div>
+    <div class="row" style="margin:4px 0 10px"><button class="btn" type="button" id="addRoom">+ Add room</button><div class="spacer"></div><span id="roomingCount" class="small muted"></span></div>
+    <label class="f">Notes<textarea id="g_notes" style="width:100%;min-height:90px;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14px">${esc(g.notes||"")}</textarea></label>
+    <div class="row formactions" style="margin-top:12px">
+      <button class="btn pri" onclick="saveGroup()">Save group</button>
+      <button class="btn" onclick="setTab('groups')">Cancel</button>
+      <div class="spacer"></div>
+      <span class="small muted" id="gHint"></span>
+    </div>
+  </div></div>`;
+}
+function saveGroup(){
+  const v = id => ($("#"+id)||{}).value || "";
+  const g = GEDIT || { id:"" };
+  const out = {
+    id: g.id || ("GR-"+String(DB.gseq||1).padStart(4,"0")),
+    groupName:v("g_name"), contactName:v("g_contact"), contactPhone:v("g_phone"),
+    hotelName:v("g_hotel"), hotelAddress:v("g_addr"), hotelPhone:v("g_hphone"), city:v("g_city"),
+    roomType:v("g_rtype"), meal:v("g_meal"),
+    checkIn:v("g_in"), checkOut:v("g_out"), nights:nightsBetween(v("g_in"),v("g_out")),
+    roomCount:Math.max(1,parseInt(v("g_rooms")||"1",10)), pax:Math.max(1,parseInt(v("g_pax")||"1",10)),
+    employee:v("g_emp"), bookingDate:v("g_bdate"), paymentDate:v("g_pdate"),
+    supplierCost:num(v("g_cost")), profit:num(v("g_profit")), currency:v("g_cur")||"SAR",
+    status:v("g_status")||"draft", notes:v("g_notes"),
+    rooming: GROOM.map(r=>({label:r.label||"", type:r.type||"Double", occ:parseInt(r.occ,10)||1, names:r.names||""}))
+  };
+  if(!out.groupName || !out.hotelName || !out.checkIn || !out.checkOut){ toast("Group name, hotel and stay dates are required"); return; }
+  if(!out.nights){ toast("Check-out must be after check-in"); return; }
+  if(GEDIT){
+    const i = DB.groups.findIndex(x=>x.id===GEDIT.id);
+    if(i>=0) DB.groups[i] = out; else DB.groups.push(out);
+  } else { DB.groups.push(out); DB.gseq = (DB.gseq||1)+1; }
+  save(); GEDIT=null; GROOM=[]; GROOM_READY=false;
+  toast("Group saved "+out.id); setTab("groups");
+}
+
+/* ---------- group documents ---------- */
+function gdocHeader(g, kind){
+  const title = kind==="conf" ? "CONFIRMATION" : "VOUCHER";
+  const sub = kind==="conf" ? "Group Booking Confirmation" : "Group Booking Voucher";
+  const addr = [g.hotelAddress||g.city, ""].filter(Boolean).join(", ");
+  return `<div class="dh">
+    <div class="lg">${brandLogoHTML()}</div>
+    <div class="ttl">
+      <h1>${title}</h1>
+      <div class="sub">${sub}</div>
+      <div class="st">Booking Status: ${isConfirmed(g)?"Confirmed":"Pending"}</div>
+      <div class="hn">${esc(orPH(g.hotelName))}</div>
+      <div class="ad">${esc(addr||PH)}</div>
+      <div class="ph">Phone: ${esc(orPH(g.hotelPhone))}</div>
+    </div>
+  </div>`;
+}
+function gdocKV(g){
+  const row = (k,v)=>`<div class="r"><span class="k">${k}</span><span class="v">${esc(v)}</span></div>`;
+  return `<div class="dkv">
+    ${row("Group", orPH(g.groupName))}
+    ${row("Contact person", orPH(g.contactName))}
+    ${row("Contact phone", orPH(g.contactPhone))}
+    ${row("Hotel", orPH(g.hotelName))}
+    ${row("City", orPH(g.city))}
+    ${row("Check-in", dmy(g.checkIn))}
+    ${row("Check-out", dmy(g.checkOut))}
+    ${row("Nights", String(g.nights||nightsBetween(g.checkIn,g.checkOut)||0))}
+    ${row("Rooms", String(g.roomCount||0))}
+    ${row("Pax", String(g.pax||0))}
+    ${row("Room type", orPH(g.roomType))}
+    ${row("Meal basis", orPH(g.meal))}
+  </div>`;
+}
+function gdocRooming(g, rows, from){
+  const t = roomingTotals(g.rooming);
+  if(!rows.length) return `<div class="dsec">Rooming list</div><div class="dnone">No rooming list entered for this group.</div>`;
+  return `<div class="dsec">Rooming list <span style="font-weight:400;font-size:8pt">· ${t.rooms} room${t.rooms===1?"":"s"} · ${t.names} guest name${t.names===1?"":"s"}</span></div>
+  <table class="dt sm"><thead><tr>
+    <th style="width:18mm">Room</th><th style="width:22mm">Room type</th><th style="width:20mm">Occupancy</th><th>Guest names</th>
+  </tr></thead><tbody>
+  ${rows.map(r=>`<tr>
+    <td>${esc(orPH(r.label))}</td>
+    <td>${esc(orPH(r.type))}</td>
+    <td>${esc(String(r.occ||""))}</td>
+    <td class="t" dir="auto">${esc(roomingNames(r).join(", ")||PH)}</td>
+  </tr>`).join("")}
+  </tbody></table>`;
+}
+function gdocTotals(g){
+  const cur = has(g.currency) ? g.currency : (DB.company.currency||"SAR");
+  const s = gselling(g);
+  return `<table class="dtot">
+    <tr><td class="k">Net Accommodation Charge</td><td class="v">${fmt(s)}</td></tr>
+    <tr class="grand"><td class="k">(${esc(cur)}) Total:</td><td class="v">${fmt(s)}</td></tr>
+  </table>`;
+}
+function buildGroupSheets(g, kind){
+  /* one A4 sheet per document; a long rooming list continues on clearly labelled pages */
+  const rows = g.rooming||[];
+  const firstCap = 9, contCap = 26;
+  const chunks = [rows.slice(0, firstCap)];
+  for(let i=firstCap; i<rows.length; i+=contCap) chunks.push(rows.slice(i, i+contCap));
+  const total = chunks.length;
+  const nTerms = (DB.company.terms||[]).length;
+  return chunks.map((chunk,i)=> `<div class="sheet">
+    ${i===0 ? gdocHeader(g,kind)+gdocKV(g)
+      : `<div class="dsec" style="margin-top:0">${kind==="conf"?"Group Confirmation":"Group Voucher"} ${esc(g.id)} · rooming list continued</div>
+         <div class="small" style="margin-bottom:2mm">${esc(orPH(g.groupName))} · ${esc(orPH(g.hotelName))} · ${dmy(g.checkIn)} to ${dmy(g.checkOut)}</div>`}
+    ${gdocRooming(g, chunk, i===0?0:firstCap+(i-1)*contCap)}
+    ${i===0 ? (kind==="conf" ? gdocTotals(g) : "") + docBank() + docHotelDetails() + docSign() + docTerms(0, nTerms) : ""}
+    ${docFooter(i+1,total)}
+  </div>`).join("");
+}
+function issueGroup(id, kind){
+  const g = (DB.groups||[]).find(x=>x.id===id);
+  if(!g) return;
+  if(!readyDocs(g)){ toast("Record the payment and confirm the group before issuing the document"); return; }
+  const title = kind==="conf" ? "Group confirmation" : "Group voucher";
+  showPrint(buildGroupSheets(g, kind), title,
+    g.id+" · "+g.groupName+" · "+dmy(g.checkIn)+" → "+dmy(g.checkOut),
+    (kind==="conf" ? "Group-Confirmation-" : "Group-Voucher-") + g.id);
+}
+function reportGroupTable(rows){
+  if(!rows.length) return `<div class="dnone">No group bookings in this month.</div>`;
+  return `<table class="dt sm"><thead><tr>
+      <th style="width:13mm">No.</th><th>Group</th><th>Hotel</th>
+      <th style="width:17mm">Check-in</th><th style="width:17mm">Check-out</th><th style="width:10mm">Nights</th>
+      <th style="width:11mm">Rooms</th><th style="width:10mm">Pax</th>
+      <th style="width:17mm">Cost</th><th style="width:17mm">Selling</th><th style="width:17mm">Profit</th><th style="width:18mm">Payment</th>
+    </tr></thead><tbody>
+    ${rows.map(g=>`<tr>
+      <td>${esc(g.id)}</td>
+      <td class="t" dir="auto">${esc(g.groupName||"")}</td>
+      <td class="t" dir="auto">${esc(g.hotelName||"")}${has(g.city)? " · "+esc(g.city):""}</td>
+      <td>${dmy(g.checkIn)}</td>
+      <td>${dmy(g.checkOut)}</td>
+      <td>${g.nights||0}</td>
+      <td>${g.roomCount||0}</td>
+      <td>${g.pax||0}</td>
+      <td>${fmt(num(g.supplierCost))}</td>
+      <td>${fmt(gselling(g))}</td>
+      <td>${fmt(gselling(g)-num(g.supplierCost))}</td>
+      <td>${isPaid(g)? dmy(g.paymentDate) : "Unpaid"}</td>
+    </tr>`).join("")}
+    </tbody></table>`;
+}
+function reportGroupRows(m){
+  return (DB.groups||[]).filter(g=> gmonth(g)===m)
+    .sort((a,b)=> String(a.bookingDate||"").localeCompare(String(b.bookingDate||"")) || String(a.id).localeCompare(String(b.id)));
+}
+function groupFigures(rows){
+  const cost = rows.reduce((a,g)=>a+num(g.supplierCost),0);
+  const sell = rows.reduce((a,g)=>a+gselling(g),0);
+  return { cost, sell, profit: sell-cost, paid: rows.filter(isPaid).reduce((a,g)=>a+gselling(g),0), n: rows.length,
+           rooms: rows.reduce((a,g)=>a+(parseInt(g.roomCount,10)||0),0), pax: rows.reduce((a,g)=>a+(parseInt(g.pax,10)||0),0) };
+}
+function bindGroupControls(){
+  document.addEventListener("input", e=>{
+    const el = e.target; if(!el) return;
+    const row = el.closest && el.closest(".rmrow");
+    if(row && el.classList){
+      const i = Number(row.dataset.i);
+      if(el.classList.contains("rm-lab")) GROOM[i].label = el.value;
+      if(el.classList.contains("rm-names")) GROOM[i].names = el.value;
+      if(el.classList.contains("rm-occ")) GROOM[i].occ = parseInt(el.value,10)||1;
+      roomingCounts(); return;
+    }
+    if(el.id==="g_rooms" || el.id==="g_pax") roomingCounts();
+    if(["g_cost","g_profit","g_cur"].includes(el.id)) recalcGroup();
+  });
+  document.addEventListener("change", e=>{
+    const el = e.target; if(!el) return;
+    const row = el.closest && el.closest(".rmrow");
+    if(row && el.classList && el.classList.contains("rm-type")){ GROOM[Number(row.dataset.i)].type = el.value; roomingCounts(); }
+  });
+  document.addEventListener("click", e=>{
+    const del = e.target.closest && e.target.closest(".rm-del");
+    if(del){ const row = del.closest(".rmrow"); GROOM.splice(Number(row.dataset.i),1); paintRooming(); return; }
+    if(e.target.closest && e.target.closest("#addRoom")){
+      GROOM.push({label:"", type:(($("#g_rtype")||{}).value)||"Double", occ:2, names:""});
+      paintRooming(); return;
+    }
+  });
+}
+
+/* ============================ 8) Boot ============================ */
+function startApp(){
+  if(STARTED) return; STARTED = true;
+  render();
+  document.addEventListener("click", e=>{ const b=e.target.closest("button[data-tab]"); if(b){ EDIT=null; if(b.dataset.tab==="gnew"){ openGroup(null); return; } setTab(b.dataset.tab); } });
+  document.addEventListener("input", e=>{
+    const id = e.target && e.target.id;
+    if(["b_in","b_out","b_cost","b_profit","b_cur"].includes(id)) recalcNew();
+    if(id==="fQ"){ FILTER.q = e.target.value; const pos=e.target.selectionStart; render(); const el=$("#fQ"); if(el){ el.focus(); try{ el.setSelectionRange(pos,pos);}catch(_){} } }
+    if(id==="gfQ"){ FILTER.gq = e.target.value; const pos=e.target.selectionStart; render(); const el=$("#gfQ"); if(el){ el.focus(); try{ el.setSelectionRange(pos,pos);}catch(_){} } }
+  });
+  document.addEventListener("change", e=>{
+    const id = e.target && e.target.id;
+    if(id==="fMonth"){ FILTER.month = e.target.value; render(); }
+    if(id==="gfMonth"){ FILTER.month = e.target.value; render(); }
+    if(id==="fMode"){ FILTER.mode = e.target.value; render(); }
+    if(id==="c_logo" && e.target.files && e.target.files[0]){
+      const f = e.target.files[0]; const rd = new FileReader(); LOGO_NAME = f.name || "";
+      rd.onload = ()=>{ DB.company.logo = String(rd.result||""); save(); render(); toast("Logo saved"); };
+      rd.readAsDataURL(f);
+    }
+    if(id==="imp" && e.target.files && e.target.files[0]){
+      const f = e.target.files[0]; const rd = new FileReader();
+      rd.onload = ()=>{ try{ const d = JSON.parse(String(rd.result||"{}")); if(!d || !Array.isArray(d.bookings)) throw new Error("bad"); DB = Object.assign(blankDB(), d); save(); render(); toast("Imported "+DB.bookings.length+" bookings"); }catch(err){ uiAlert("That file is not a valid backup"); } };
+      rd.readAsText(f);
+    }
+  });
+  $("#modal").addEventListener("click", e=>{ if(e.target.id==="modal") closeModal(); });
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeModal(); });
+  bindOwnControls();
+  bindGroupControls();
+}
+function bootFail(e){
+  const box = $("#lockBody");
+  const msg = e && e.message ? e.message : String(e);
+  if(box) box.innerHTML = '<h1>Could not start</h1><p class="lead">The system could not open on this browser. The message below is what it reported.</p><div class="note warn" style="word-break:break-word">'+esc(msg)+'</div><button class="btn pri wide" onclick="location.reload()">Try again</button>';
+  showLock();
+}
+let BOOTED = false;
+async function boot(){
+  if(BOOTED) return; BOOTED = true;
+  try{
+    PERSIST = storageOK();
+    META = getMeta();
+    NOENC = !cryptoOK();
+    if(!META){ renderSetup(); showLock(); return; }
+    renderUnlock(); showLock();
+  }catch(e){ bootFail(e); }
+}
+if(document.readyState === "loading"){ document.addEventListener("DOMContentLoaded", boot); }
+else { boot(); }
+
+</script>
+</body>
+</html>
